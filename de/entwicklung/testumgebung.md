@@ -51,6 +51,9 @@ Alle Demo-Konten haben das Passwort **<code>{{ data.password }}</code>**. Die Ad
 
 Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materialchef, `cmw` Co-Materialchef, `dc` Departmentchef, `l1`–`l3` Leader, `u` User, `komm` Kommunikation, `spon` Sponsoring, `lw`/`clw` Logistikwart, `bl` Bereichsleitung.
 
+**Globale Rollen und Kontexte:** `sa`, `org` und `sub` sind globale Rollen, keine Department-Rollen: Sie erhalten nie automatisch eine Materialchef-Rolle. Im Benutzermenü stehen sie unter «Verwaltung» (Superadmin: globale Administration; Orgchef/Suborgchef: je eine Organisation oder ein Department, das ihnen ausdrücklich zugewiesen wurde, samt Unterstruktur). Ohne Zuweisung haben Orgchef und Suborgchef keine Verwaltungsrechte. Darunter stehen die normalen Mitgliedschaften mit ihrer tatsächlichen Rolle (z. B. `superadmin`: `u` in der Materialverwaltung, `lw` im Grossanlass Event). In den Demo-Daten verwaltet `orgchef` den *Demo Kantonalverband* und die Organisation *Grossanlass Camp*, `suborgchef` die *Demo Abteilung Süd* und die Organisation *Grossanlass Event*.
+
+
 ## Zwei-Faktor-Login (TOTP) der Admin-Demo-Konten
 
 Für die globalen Adminrollen ist TOTP verpflichtend. Die Demo-Konten haben feste **Test-Secrets**, damit nach jedem Neuaufbau dieselben QR-Codes funktionieren. Scanne den QR-Code mit einer Authenticator-App (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) oder gib den Setup-Key manuell ein (zeitbasiert, 6 Stellen, 30 Sekunden). Normale Konten erhalten bei der Einrichtung in der App ein zufälliges Secret.

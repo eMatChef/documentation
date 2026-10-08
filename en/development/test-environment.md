@@ -50,6 +50,9 @@ All demo accounts use the password **<code>{{ data.password }}</code>**. The add
 
 Roles: `sa` superadmin, `org` organisation chief, `sub` sub-organisation chief, `mw` material manager, `cmw` co-material manager, `dc` department chief, `l1`–`l3` leaders, `u` user, `komm` communication, `spon` sponsoring, `lw`/`clw` logistics, `bl` area lead.
 
+**Global roles and contexts:** `sa`, `org` and `sub` are global roles, not department roles: they never receive a material-manager role automatically. In the user menu they appear under “Administration” (superadmin: global administration; org/sub chief: one entry per organisation or department explicitly assigned to them, including everything below). Without an assignment, org and sub chiefs have no administrative rights. Below that are the normal memberships with their actual role (for example `superadmin`: `u` in the material administration, `lw` in the Grossanlass event). In the demo data `orgchef` administers *Demo Kantonalverband* and the *Grossanlass Camp* organisation, `suborgchef` administers *Demo Abteilung Süd* and the *Grossanlass Event* organisation.
+
+
 ## Two-factor login (TOTP) of the admin demo accounts
 
 TOTP is mandatory for the global admin roles. The demo accounts have fixed **test secrets** so the same QR codes keep working after every rebuild. Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) or enter the setup key manually (time-based, 6 digits, 30 seconds). Normal accounts get a random secret when they set up TOTP in the app.
