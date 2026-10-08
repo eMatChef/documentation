@@ -50,6 +50,9 @@ Tutti gli account demo hanno la password **<code>{{ data.password }}</code>**. G
 
 Ruoli: `sa` superadmin, `org` capo organizzazione, `sub` sotto-capo, `mw` responsabile materiale, `cmw` co-responsabile, `dc` capo dipartimento, `l1`–`l3` leader, `u` utente, `komm` comunicazione, `spon` sponsoring, `lw`/`clw` logistica, `bl` capo settore.
 
+**Ruoli globali e contesti:** `sa`, `org` e `sub` sono ruoli globali, non ruoli di reparto: non ricevono mai automaticamente un ruolo di responsabile materiale. Nel menu utente compaiono sotto «Amministrazione» (superadmin: amministrazione globale; capo/sottocapo organizzazione: una voce per organizzazione o reparto assegnato esplicitamente, sottostruttura inclusa). Senza assegnazione non hanno diritti di amministrazione. Sotto compaiono le appartenenze normali con il loro ruolo effettivo.
+
+
 ## Accesso a due fattori (TOTP) degli account demo admin
 
 Il TOTP è obbligatorio per i ruoli admin globali. Gli account demo hanno **segreti di test** fissi, così gli stessi codici QR funzionano dopo ogni ricostruzione. Scansiona il codice QR con un’app di autenticazione (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) o inserisci la chiave manualmente (a tempo, 6 cifre, 30 secondi). Gli account normali ricevono un segreto casuale quando configurano il TOTP nell’app.

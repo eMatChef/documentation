@@ -50,6 +50,9 @@ Tous les comptes démo ont le mot de passe **<code>{{ data.password }}</code>**.
 
 Rôles : `sa` superadmin, `org` chef d’organisation, `sub` sous-chef, `mw` responsable matériel, `cmw` co-responsable, `dc` chef de département, `l1`–`l3` leaders, `u` utilisateur, `komm` communication, `spon` sponsoring, `lw`/`clw` logistique, `bl` chef de secteur.
 
+**Rôles globaux et contextes :** `sa`, `org` et `sub` sont des rôles globaux, pas des rôles de département : ils ne reçoivent jamais automatiquement un rôle de responsable matériel. Dans le menu utilisateur, ils figurent sous « Administration » (superadmin : administration globale ; chef/sous-chef d’organisation : une entrée par organisation ou département qui leur est explicitement attribué, sous-structure comprise). Sans attribution, ils n’ont aucun droit d’administration. En dessous figurent les appartenances normales avec leur rôle réel.
+
+
 ## Connexion à deux facteurs (TOTP) des comptes démo admin
 
 Le TOTP est obligatoire pour les rôles admin globaux. Les comptes démo ont des **secrets de test** fixes, pour que les mêmes codes QR fonctionnent après chaque reconstruction. Scanne le code QR avec une application d’authentification (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) ou saisis la clé manuellement (temporel, 6 chiffres, 30 secondes). Les comptes normaux reçoivent un secret aléatoire lors de la configuration dans l’app.
