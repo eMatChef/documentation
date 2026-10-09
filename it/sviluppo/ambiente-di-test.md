@@ -53,6 +53,8 @@ Ruoli: `sa` superadmin, `org` capo organizzazione, `sub` sotto-capo, `mw` respon
 **Ruoli globali e contesti:** `sa`, `org` e `sub` sono ruoli globali, non ruoli di reparto: non ricevono mai automaticamente un ruolo di responsabile materiale. Nel menu utente compaiono sotto «Amministrazione» (superadmin: amministrazione globale; capo/sottocapo organizzazione: una voce per organizzazione o reparto assegnato esplicitamente, sottostruttura inclusa). Senza assegnazione non hanno diritti di amministrazione. Sotto compaiono le appartenenze normali con il loro ruolo effettivo.
 
 
+**Reparto principale:** ogni account ha al massimo un reparto principale (stella nel menu utente). Il superadmin non ne ha e parte nel contesto globale. Modificare o rimuovere: Impostazioni → Il mio reparto → «Imposta come principale» o «Rimuovi stato principale». Se la modifica sostituisce un reparto principale esistente, eMatChef chiede conferma mostrando il reparto precedente e quello nuovo. Le appartenenze e i contesti di amministrazione restano invariati; un normale cambio di contesto nel menu utente non richiede conferma.
+
 ## Accesso a due fattori (TOTP) degli account demo admin
 
 Il TOTP è obbligatorio per i ruoli admin globali. Gli account demo hanno **segreti di test** fissi, così gli stessi codici QR funzionano dopo ogni ricostruzione. Scansiona il codice QR con un’app di autenticazione (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) o inserisci la chiave manualmente (a tempo, 6 cifre, 30 secondi). Gli account normali ricevono un segreto casuale quando configurano il TOTP nell’app.

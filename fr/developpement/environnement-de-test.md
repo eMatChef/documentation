@@ -53,6 +53,8 @@ Rôles : `sa` superadmin, `org` chef d’organisation, `sub` sous-chef, `mw` res
 **Rôles globaux et contextes :** `sa`, `org` et `sub` sont des rôles globaux, pas des rôles de département : ils ne reçoivent jamais automatiquement un rôle de responsable matériel. Dans le menu utilisateur, ils figurent sous « Administration » (superadmin : administration globale ; chef/sous-chef d’organisation : une entrée par organisation ou département qui leur est explicitement attribué, sous-structure comprise). Sans attribution, ils n’ont aucun droit d’administration. En dessous figurent les appartenances normales avec leur rôle réel.
 
 
+**Département principal :** chaque compte a au plus un département principal (étoile dans le menu utilisateur). Le superadmin n'en a pas et démarre dans le contexte global. Modifier ou retirer : Paramètres → Mon département → « Définir comme principal » ou « Retirer le statut principal ». Si le changement remplace un département principal existant, eMatChef demande confirmation avec l'ancien et le nouveau département. Les appartenances et les contextes d'administration restent inchangés ; un changement de contexte normal dans le menu utilisateur ne demande pas de confirmation.
+
 ## Connexion à deux facteurs (TOTP) des comptes démo admin
 
 Le TOTP est obligatoire pour les rôles admin globaux. Les comptes démo ont des **secrets de test** fixes, pour que les mêmes codes QR fonctionnent après chaque reconstruction. Scanne le code QR avec une application d’authentification (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) ou saisis la clé manuellement (temporel, 6 chiffres, 30 secondes). Les comptes normaux reçoivent un secret aléatoire lors de la configuration dans l’app.

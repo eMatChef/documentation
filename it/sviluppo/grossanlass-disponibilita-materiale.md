@@ -48,6 +48,8 @@ In caso di conflitto l'API risponde **HTTP 409** e non salva nulla:
 
 `conflict.kind`: `overbooked` (Menge), `unique_overlap` (Einzelstück/Fahrzeug), `not_on_hand` (Ausgabe über die vorhandene Menge, mit `on_hand` und `already_issued`), `below_booked` (Chargenmenge unter bestehenden Reservierungen).
 
+L'app mostra il testo di `error` come messaggio (prenotazione, spostamento, consegna, scansione del pack). Anche un ordine che ridurrebbe la quantità del lotto sotto le prenotazioni esistenti viene rifiutato così.
+
 ## Non ancora realizzato
 
 - Verifica rispetto al materiale del reparto ospite (la messa a disposizione di un reparto ospite non verifica ancora la sua scorta).

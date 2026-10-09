@@ -48,6 +48,8 @@ Bei einem Konflikt antwortet die API mit **HTTP 409** und speichert nichts:
 
 `conflict.kind`: `overbooked` (Menge), `unique_overlap` (Einzelstück/Fahrzeug), `not_on_hand` (Ausgabe über die vorhandene Menge, mit `on_hand` und `already_issued`), `below_booked` (Chargenmenge unter bestehenden Reservierungen).
 
+In der App erscheint der Text aus `error` als Meldung (Buchen, Verschieben, Ausgeben, Pack-Scan). Auch eine Bestellung, die die Chargenmenge unter bestehende Reservierungen senken würde, wird so abgelehnt.
+
 ## Noch nicht umgesetzt
 
 - Prüfung gegen Material im Gast-Department (die Freigabe eines Gast-Departments prüft dessen Bestand noch nicht).
