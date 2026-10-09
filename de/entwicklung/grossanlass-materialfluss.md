@@ -50,9 +50,19 @@ Bei einem Konflikt antwortet die API mit **HTTP 409** und speichert nichts:
 
 In der App erscheint der Text aus `error` als Meldung (Buchen, Verschieben, Ausgeben, Pack-Scan). Auch eine Bestellung, die die Chargenmenge unter bestehende Reservierungen senken würde, wird so abgelehnt.
 
+## Gast-Material
+
+Ein Gast-Department gibt Material für einen Grossanlass frei, mit Menge und Zeitfenster.
+
+- Zugesagt wird höchstens die **freie** Menge im Zeitfenster: Bestand abzüglich eigener Aktivitäten und angenommener Zusagen für andere Grossanlässe. Offene Angebote zählen mit, damit dasselbe Material nicht doppelt angeboten wird.
+- Erst die **Annahme** durch den Grossanlass blockiert die Menge im Gast-Department (Aktivitäten und Verfügbarkeitsanzeige sehen sie als reserviert). Die Annahme prüft den Bestand erneut.
+- Das Gast-Department kann seine eigene Freigabe ändern (nach der Annahme nur die Menge) oder zurückziehen. Zurückziehen ist nach der Annahme nur möglich, solange der Grossanlass die Charge nicht verwendet hat; sonst wird die Rückgabe dort gebucht und gibt die Menge wieder frei.
+- Im Grossanlass bleibt die Charge als Leihe mit Eigentümer (Gast-Department) und Rückgabepflicht erkennbar. Der Grossanlass kann ihre Menge nicht über die Freigabe erhöhen.
+- Fehlt der Bestand, antwortet die API mit HTTP 409 und `conflict.kind` = `guest_stock` (`available`, `requested`) bzw. `in_use`.
+
 ## Noch nicht umgesetzt
 
-- Prüfung gegen Material im Gast-Department (die Freigabe eines Gast-Departments prüft dessen Bestand noch nicht).
+- Gleichzeitige Schreibvorgänge zwischen einer neuen Aktivität im Gast-Department und der Annahme einer Zusage sind nicht gegeneinander gesperrt (die Gast-Freigaben untereinander schon).
 - Teilweise Rückgabe: ein zurückgenommener Einsatz gibt immer die ganze Menge frei.
 
 ## Weiterführend

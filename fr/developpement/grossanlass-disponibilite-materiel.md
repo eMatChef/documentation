@@ -50,9 +50,19 @@ En cas de conflit, l'API répond **HTTP 409** et n'enregistre rien :
 
 L'application affiche le texte de `error` comme message (réservation, déplacement, remise, scan du pack). Une commande qui ramènerait la quantité du lot sous les réservations existantes est rejetée de la même façon.
 
+## Matériel du département invité
+
+Un département invité met du matériel à disposition d'un grand événement, avec quantité et période.
+
+- Au plus la quantité **libre** dans la période est proposée : stock moins activités propres et prêts acceptés pour d'autres grands événements. Les offres ouvertes comptent aussi, pour ne pas proposer deux fois le même matériel.
+- Seule l'**acceptation** par le grand événement bloque la quantité dans le département invité (les activités et l'affichage de disponibilité la voient comme réservée). L'acceptation revérifie le stock.
+- Le département invité peut modifier sa propre mise à disposition (après acceptation, seulement la quantité) ou la retirer. Après acceptation, le retrait n'est possible que tant que le grand événement n'a pas utilisé le lot ; sinon le retour y est enregistré et libère la quantité.
+- Dans le grand événement, le lot reste identifiable comme prêt avec propriétaire (département invité) et obligation de retour. Le grand événement ne peut pas augmenter sa quantité au-delà de la mise à disposition.
+- Si le stock manque, l'API répond HTTP 409 avec `conflict.kind` = `guest_stock` (`available`, `requested`) ou `in_use`.
+
 ## Pas encore réalisé
 
-- Vérification contre le matériel du département invité (la mise à disposition d'un département invité ne vérifie pas encore son stock).
+- Les écritures simultanées entre une nouvelle activité du département invité et l'acceptation d'un prêt ne sont pas verrouillées entre elles (les mises à disposition des invités entre elles le sont).
 - Retour partiel : une affectation reprise libère toujours toute la quantité.
 
 ## Pour aller plus loin

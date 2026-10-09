@@ -50,9 +50,19 @@ In caso di conflitto l'API risponde **HTTP 409** e non salva nulla:
 
 L'app mostra il testo di `error` come messaggio (prenotazione, spostamento, consegna, scansione del pack). Anche un ordine che ridurrebbe la quantità del lotto sotto le prenotazioni esistenti viene rifiutato così.
 
+## Materiale del reparto ospite
+
+Un reparto ospite mette a disposizione materiale per un grande evento, con quantità e periodo.
+
+- Si offre al massimo la quantità **libera** nel periodo: scorta meno attività proprie e prestiti accettati per altri grandi eventi. Contano anche le offerte aperte, per non offrire due volte lo stesso materiale.
+- Solo l'**accettazione** da parte del grande evento blocca la quantità nel reparto ospite (le attività e la visualizzazione della disponibilità la vedono come riservata). L'accettazione ricontrolla la scorta.
+- Il reparto ospite può modificare la propria messa a disposizione (dopo l'accettazione solo la quantità) o ritirarla. Dopo l'accettazione il ritiro è possibile solo finché il grande evento non ha usato il lotto; altrimenti la restituzione viene registrata lì e libera la quantità.
+- Nel grande evento il lotto resta riconoscibile come prestito con proprietario (reparto ospite) e obbligo di restituzione. Il grande evento non può aumentare la sua quantità oltre la messa a disposizione.
+- Se manca la scorta, l'API risponde HTTP 409 con `conflict.kind` = `guest_stock` (`available`, `requested`) o `in_use`.
+
 ## Non ancora realizzato
 
-- Verifica rispetto al materiale del reparto ospite (la messa a disposizione di un reparto ospite non verifica ancora la sua scorta).
+- Le scritture simultanee tra una nuova attività del reparto ospite e l'accettazione di un prestito non sono bloccate tra loro (le messe a disposizione degli ospiti tra loro sì).
 - Restituzione parziale: un'assegnazione ripresa libera sempre l'intera quantità.
 
 ## Approfondimenti
