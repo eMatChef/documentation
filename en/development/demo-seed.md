@@ -22,6 +22,7 @@ For test environments only. All demo commands are blocked in **production**. Do 
 | `materialverwaltung` | Demo material administration with organisation structure and roles |
 | `grossanlass-event` | Large event as an event |
 | `grossanlass-camp` | Large event as a camp |
+| `grossanlass-setup` | Large event with open initial setup (not released, no material or process data) |
 
 ## Running the commands
 

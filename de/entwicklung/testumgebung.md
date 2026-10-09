@@ -56,6 +56,28 @@ Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materia
 
 **Primäres Department:** Jedes Konto hat höchstens ein primäres Department (Stern im Benutzermenü). Der Superadmin hat keines und startet im globalen Kontext. Ändern oder entfernen: Einstellungen → Mein Department → «Als Primär setzen» bzw. «Primärstatus entfernen». Ersetzt die Änderung ein bestehendes Primär, fragt eMatChef mit dem bisherigen und dem neuen Department nach. Mitgliedschaften und Verwaltungskontexte bleiben unverändert; ein normaler Kontextwechsel im Benutzermenü braucht keine Bestätigung.
 
+## Grossanlass: Ersteinrichtung testen
+
+Das Demo-Szenario `grossanlass-setup` legt den **noch nicht freigegebenen** Grossanlass «Demo Grossanlass Einrichtung» an (ohne Ressorts, ohne Material- oder Prozessdaten). Er verwendet die vorhandenen Konten `ga-*` aus der Tabelle oben; Event und Camp sind unverändert freigegeben und tragen ihren GA-Typ (Event bzw. Camp). Anlegen: `docker compose exec backend php bin/console app:demo:sync --scenario=grossanlass-setup` (siehe [Demo-Seed](/de/entwicklung/demo-seed)).
+
+| Konto | Rolle | Erwartung vor der Freigabe |
+|---|---|---|
+| `ga-mw` | Materialchef | richtet ein **und gibt frei** |
+| `ga-ok` | OK-Leitung (Departmentchef) | richtet ein **und gibt frei** |
+| `ga-cmw` | Co-Materialchef | richtet ein, sieht **keinen** Freigabe-Knopf |
+| `ga-bereich`, `ga-lw`, `ga-helfer` | Bereichsleitung, Logistikwart, Helfer | nur Dashboard mit Hinweis, kein Zugang zu Grossanlass-Funktionen |
+
+**Klickfolge (als `ga-mw`):**
+
+1. Anmelden, im Benutzermenü das Department «Demo Grossanlass Einrichtung» wählen (die `ga-*`-Konten sind dort nicht primär).
+2. Das Dashboard zeigt die drei Pflichtbereiche, die Tour «Grossanlass einrichten» startet einmal von selbst. Erster Schritt: «Grossanlass verwalten».
+3. **Stammdaten:** Ort eintragen und den GA-Typ (Lager oder Event) wählen, speichern.
+4. **Ressorts:** ein Ressort anlegen und eine Leitung bestimmen.
+5. **Mitglieder:** Einstellungen → Benutzer; MW (`ga-mw`) und OK-Leitung (`ga-ok`) sind bereits Mitglieder.
+6. Zurück zum Dashboard: «Einrichtung freigeben» ist erst jetzt aktiv. Nach der Freigabe erscheint die normale, rollenabhängige Navigation.
+
+**Prüfen:** Mit `ga-cmw` fehlt der Freigabe-Knopf (die API antwortet 403). Mit `ga-lw` oder `ga-bereich` führt jede Seite ausser dem Dashboard zurück dorthin, und die Grossanlass-API antwortet 403 mit `grossanlass_setup_pending`. Die Tour lässt sich über Hilfe → Touren neu starten; ihr Fortschritt ist vom Freigabestatus unabhängig. Details: [Grossanlass: Ersteinrichtung](/de/entwicklung/grossanlass-einrichtung). Wird das Szenario von Hand freigegeben, setzt ein erneuter Sync es nicht zurück, sondern meldet eine Abweichung.
+
 ## Zwei-Faktor-Login (TOTP) der Admin-Demo-Konten
 
 Für die globalen Adminrollen ist TOTP verpflichtend. Die Demo-Konten haben feste **Test-Secrets**, damit nach jedem Neuaufbau dieselben QR-Codes funktionieren. Scanne den QR-Code mit einer Authenticator-App (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) oder gib den Setup-Key manuell ein (zeitbasiert, 6 Stellen, 30 Sekunden). Normale Konten erhalten bei der Einrichtung in der App ein zufälliges Secret.

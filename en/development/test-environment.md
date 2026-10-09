@@ -55,6 +55,28 @@ Roles: `sa` superadmin, `org` organisation chief, `sub` sub-organisation chief, 
 
 **Primary department:** Each account has at most one primary department (star in the user menu). The superadmin has none and starts in the global context. Change or remove it under Settings → My department → “Set as primary” or “Remove primary status”. If the change replaces an existing primary, eMatChef asks for confirmation showing the old and the new department. Memberships and administration contexts stay unchanged; a normal context switch in the user menu needs no confirmation.
 
+## Large event: testing the initial setup
+
+The demo scenario `grossanlass-setup` creates the **not yet released** large event “Demo Grossanlass Einrichtung” (no areas, no material or process data). It uses the existing `ga-*` accounts from the table above; event and camp stay released and carry their type (event or camp). Create it with `docker compose exec backend php bin/console app:demo:sync --scenario=grossanlass-setup` (see [Demo seed](/en/development/demo-seed)).
+
+| Account | Role | Expectation before release |
+|---|---|---|
+| `ga-mw` | Material lead | sets up **and releases** |
+| `ga-ok` | OK lead (department chief) | sets up **and releases** |
+| `ga-cmw` | Co-material lead | sets up, sees **no** release button |
+| `ga-bereich`, `ga-lw`, `ga-helfer` | Area lead, logistics, helper | dashboard with notice only, no access to large event functions |
+
+**Click path (as `ga-mw`):**
+
+1. Log in and choose the department “Demo Grossanlass Einrichtung” in the user menu (the `ga-*` accounts are not primary there).
+2. The dashboard shows the three mandatory areas, and the tour “Set up the large event” starts once by itself. First step: “Manage large event”.
+3. **Master data:** enter the place and choose the type (camp or event), save.
+4. **Areas:** create an area and assign a lead.
+5. **Members:** Settings → Users; the MW (`ga-mw`) and the OK lead (`ga-ok`) are already members.
+6. Back on the dashboard, “Release setup” is only now active. After release the normal role-based navigation appears.
+
+**Check:** With `ga-cmw` the release button is missing (the API answers 403). With `ga-lw` or `ga-bereich` every page except the dashboard leads back there, and the large event API answers 403 with `grossanlass_setup_pending`. The tour can be restarted via Help → Tours; its progress is independent of the release status. Details: [Large event: initial setup](/en/development/grossanlass-setup). If the scenario is released by hand, another sync does not reset it but reports a deviation.
+
 ## Two-factor login (TOTP) of the admin demo accounts
 
 TOTP is mandatory for the global admin roles. The demo accounts have fixed **test secrets** so the same QR codes keep working after every rebuild. Scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) or enter the setup key manually (time-based, 6 digits, 30 seconds). Normal accounts get a random secret when they set up TOTP in the app.

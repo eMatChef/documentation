@@ -22,6 +22,7 @@ Solo per ambienti di test. Tutti i comandi demo sono bloccati in **production**.
 | `materialverwaltung` | Gestione materiale demo con struttura dell'organizzazione e ruoli |
 | `grossanlass-event` | Grande evento (event) |
 | `grossanlass-camp` | Grande evento (camp) |
+| `grossanlass-setup` | Grande evento con configurazione iniziale aperta (non rilasciato, senza dati di materiale e processo) |
 
 ## Eseguire i comandi
 

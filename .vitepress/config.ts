@@ -42,7 +42,7 @@ export default defineConfig({
             text: 'Anleitung',
             items: [
               { text: 'Hilfe', link: '/de/hilfe/aktivitaet-anlegen' },
-              { text: 'Entwicklung', items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }] },
+              { text: 'Entwicklung', items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -65,7 +65,7 @@ export default defineConfig({
           },
           {
             text: 'Entwicklung',
-            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }],
+            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }],
           },
         ],
         outline: { label: 'Auf dieser Seite' },
@@ -91,7 +91,7 @@ export default defineConfig({
             text: 'Guides',
             items: [
               { text: 'Help', link: '/en/help/create-activity' },
-              { text: 'Development', items: [{ text: 'Test environment', link: '/en/development/test-environment' }, { text: 'Demo seed', link: '/en/development/demo-seed' }, { text: 'Large event: material availability', link: '/en/development/grossanlass-material-availability' }] },
+              { text: 'Development', items: [{ text: 'Test environment', link: '/en/development/test-environment' }, { text: 'Demo seed', link: '/en/development/demo-seed' }, { text: 'Large event: material availability', link: '/en/development/grossanlass-material-availability' }, { text: 'Large event: initial setup', link: '/en/development/grossanlass-setup' }] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -114,7 +114,7 @@ export default defineConfig({
           },
           {
             text: 'Development',
-            items: [{ text: 'Test environment', link: '/en/development/test-environment' }, { text: 'Demo seed', link: '/en/development/demo-seed' }, { text: 'Large event: material availability', link: '/en/development/grossanlass-material-availability' }],
+            items: [{ text: 'Test environment', link: '/en/development/test-environment' }, { text: 'Demo seed', link: '/en/development/demo-seed' }, { text: 'Large event: material availability', link: '/en/development/grossanlass-material-availability' }, { text: 'Large event: initial setup', link: '/en/development/grossanlass-setup' }],
           },
         ],
         outline: { label: 'On this page' },
@@ -137,7 +137,7 @@ export default defineConfig({
             text: 'Guide',
             items: [
               { text: 'Aide', link: '/fr/aide/creer-une-activite' },
-              { text: 'Développement', items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }, { text: 'Seed de démo', link: '/fr/developpement/seed-demo' }, { text: 'Grand événement : disponibilité du matériel', link: '/fr/developpement/grossanlass-disponibilite-materiel' }] },
+              { text: 'Développement', items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }, { text: 'Seed de démo', link: '/fr/developpement/seed-demo' }, { text: 'Grand événement : disponibilité du matériel', link: '/fr/developpement/grossanlass-disponibilite-materiel' }, { text: 'Grand événement : configuration initiale', link: '/fr/developpement/grossanlass-configuration' }] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -160,7 +160,7 @@ export default defineConfig({
           },
           {
             text: 'Développement',
-            items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }, { text: 'Seed de démo', link: '/fr/developpement/seed-demo' }, { text: 'Grand événement : disponibilité du matériel', link: '/fr/developpement/grossanlass-disponibilite-materiel' }],
+            items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }, { text: 'Seed de démo', link: '/fr/developpement/seed-demo' }, { text: 'Grand événement : disponibilité du matériel', link: '/fr/developpement/grossanlass-disponibilite-materiel' }, { text: 'Grand événement : configuration initiale', link: '/fr/developpement/grossanlass-configuration' }],
           },
         ],
         outline: { label: 'Sur cette page' },
@@ -187,7 +187,7 @@ export default defineConfig({
             text: 'Guida',
             items: [
               { text: 'Guida', link: '/it/aiuto/crea-attivita' },
-              { text: 'Sviluppo', items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }, { text: 'Seed demo', link: '/it/sviluppo/seed-demo' }, { text: 'Grande evento: disponibilità del materiale', link: '/it/sviluppo/grossanlass-disponibilita-materiale' }] },
+              { text: 'Sviluppo', items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }, { text: 'Seed demo', link: '/it/sviluppo/seed-demo' }, { text: 'Grande evento: disponibilità del materiale', link: '/it/sviluppo/grossanlass-disponibilita-materiale' }, { text: 'Grande evento: configurazione iniziale', link: '/it/sviluppo/grossanlass-configurazione' }] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -210,7 +210,7 @@ export default defineConfig({
           },
           {
             text: 'Sviluppo',
-            items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }, { text: 'Seed demo', link: '/it/sviluppo/seed-demo' }, { text: 'Grande evento: disponibilità del materiale', link: '/it/sviluppo/grossanlass-disponibilita-materiale' }],
+            items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }, { text: 'Seed demo', link: '/it/sviluppo/seed-demo' }, { text: 'Grande evento: disponibilità del materiale', link: '/it/sviluppo/grossanlass-disponibilita-materiale' }, { text: 'Grande evento: configurazione iniziale', link: '/it/sviluppo/grossanlass-configurazione' }],
           },
         ],
         outline: { label: 'In questa pagina' },

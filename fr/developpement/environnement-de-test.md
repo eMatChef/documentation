@@ -55,6 +55,28 @@ Rôles : `sa` superadmin, `org` chef d’organisation, `sub` sous-chef, `mw` res
 
 **Département principal :** chaque compte a au plus un département principal (étoile dans le menu utilisateur). Le superadmin n'en a pas et démarre dans le contexte global. Modifier ou retirer : Paramètres → Mon département → « Définir comme principal » ou « Retirer le statut principal ». Si le changement remplace un département principal existant, eMatChef demande confirmation avec l'ancien et le nouveau département. Les appartenances et les contextes d'administration restent inchangés ; un changement de contexte normal dans le menu utilisateur ne demande pas de confirmation.
 
+## Grand événement : tester la configuration initiale
+
+Le scénario de démo `grossanlass-setup` crée le grand événement **pas encore libéré** « Demo Grossanlass Einrichtung » (sans secteurs, sans données de matériel ni de processus). Il utilise les comptes `ga-*` existants du tableau ci-dessus ; événement et camp restent libérés et portent leur type. Création : `docker compose exec backend php bin/console app:demo:sync --scenario=grossanlass-setup` (voir [Seed de démo](/fr/developpement/seed-demo)).
+
+| Compte | Rôle | Attendu avant la libération |
+|---|---|---|
+| `ga-mw` | Chef du matériel | configure **et libère** |
+| `ga-ok` | Direction OK (chef de département) | configure **et libère** |
+| `ga-cmw` | Co-chef du matériel | configure, ne voit **pas** le bouton de libération |
+| `ga-bereich`, `ga-lw`, `ga-helfer` | Direction de secteur, logistique, aide | tableau de bord avec avis seulement, aucun accès aux fonctions du grand événement |
+
+**Déroulement (en tant que `ga-mw`) :**
+
+1. Se connecter et choisir le département « Demo Grossanlass Einrichtung » dans le menu utilisateur (les comptes `ga-*` n'y sont pas principaux).
+2. Le tableau de bord montre les trois domaines obligatoires ; le tour « Configurer le grand événement » démarre une fois seul. Première étape : « Gérer le grand événement ».
+3. **Données de base :** saisir le lieu, choisir le type (camp ou événement), enregistrer.
+4. **Secteurs :** créer un secteur et désigner une direction.
+5. **Membres :** Paramètres → Utilisateurs ; le MW (`ga-mw`) et la direction OK (`ga-ok`) sont déjà membres.
+6. De retour au tableau de bord, « Libérer la configuration » n'est actif qu'à présent. Après la libération, la navigation normale par rôle apparaît.
+
+**Vérifier :** avec `ga-cmw`, le bouton de libération manque (l'API répond 403). Avec `ga-lw` ou `ga-bereich`, toute page sauf le tableau de bord y ramène, et l'API du grand événement répond 403 avec `grossanlass_setup_pending`. Le tour peut être relancé via Aide → Tours ; sa progression est indépendante du statut de libération. Détails : [Grand événement : configuration initiale](/fr/developpement/grossanlass-configuration). Si le scénario est libéré à la main, une nouvelle synchronisation ne le réinitialise pas mais signale un écart.
+
 ## Connexion à deux facteurs (TOTP) des comptes démo admin
 
 Le TOTP est obligatoire pour les rôles admin globaux. Les comptes démo ont des **secrets de test** fixes, pour que les mêmes codes QR fonctionnent après chaque reconstruction. Scanne le code QR avec une application d’authentification (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) ou saisis la clé manuellement (temporel, 6 chiffres, 30 secondes). Les comptes normaux reçoivent un secret aléatoire lors de la configuration dans l’app.

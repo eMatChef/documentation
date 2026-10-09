@@ -55,6 +55,28 @@ Ruoli: `sa` superadmin, `org` capo organizzazione, `sub` sotto-capo, `mw` respon
 
 **Reparto principale:** ogni account ha al massimo un reparto principale (stella nel menu utente). Il superadmin non ne ha e parte nel contesto globale. Modificare o rimuovere: Impostazioni → Il mio reparto → «Imposta come principale» o «Rimuovi stato principale». Se la modifica sostituisce un reparto principale esistente, eMatChef chiede conferma mostrando il reparto precedente e quello nuovo. Le appartenenze e i contesti di amministrazione restano invariati; un normale cambio di contesto nel menu utente non richiede conferma.
 
+## Grande evento: testare la configurazione iniziale
+
+Lo scenario demo `grossanlass-setup` crea il grande evento **non ancora rilasciato** «Demo Grossanlass Einrichtung» (senza settori, senza dati di materiale e processo). Usa gli account `ga-*` esistenti della tabella sopra; evento e campo restano rilasciati e portano il loro tipo. Creazione: `docker compose exec backend php bin/console app:demo:sync --scenario=grossanlass-setup` (vedi [Seed demo](/it/sviluppo/seed-demo)).
+
+| Account | Ruolo | Atteso prima del rilascio |
+|---|---|---|
+| `ga-mw` | Responsabile materiale | configura **e rilascia** |
+| `ga-ok` | Direzione OK (capo reparto) | configura **e rilascia** |
+| `ga-cmw` | Co-responsabile materiale | configura, **non** vede il pulsante di rilascio |
+| `ga-bereich`, `ga-lw`, `ga-helfer` | Direzione di settore, logistica, aiuto | solo dashboard con avviso, nessun accesso alle funzioni del grande evento |
+
+**Sequenza (come `ga-mw`):**
+
+1. Accedere e scegliere il reparto «Demo Grossanlass Einrichtung» nel menu utente (gli account `ga-*` lì non sono principali).
+2. La dashboard mostra le tre aree obbligatorie; il tour «Configurare il grande evento» parte una volta da solo. Primo passo: «Gestire il grande evento».
+3. **Dati di base:** inserire il luogo, scegliere il tipo (campo o evento), salvare.
+4. **Settori:** creare un settore e assegnare una direzione.
+5. **Membri:** Impostazioni → Utenti; MW (`ga-mw`) e direzione OK (`ga-ok`) sono già membri.
+6. Di nuovo nella dashboard, «Rilascia la configurazione» è attivo solo ora. Dopo il rilascio compare la normale navigazione per ruolo.
+
+**Verificare:** con `ga-cmw` manca il pulsante di rilascio (l'API risponde 403). Con `ga-lw` o `ga-bereich` ogni pagina tranne la dashboard riporta lì, e l'API del grande evento risponde 403 con `grossanlass_setup_pending`. Il tour si può riavviare da Aiuto → Tour; il suo progresso è indipendente dallo stato di rilascio. Dettagli: [Grande evento: configurazione iniziale](/it/sviluppo/grossanlass-configurazione). Se lo scenario viene rilasciato a mano, una nuova sincronizzazione non lo reimposta ma segnala uno scostamento.
+
 ## Accesso a due fattori (TOTP) degli account demo admin
 
 Il TOTP è obbligatorio per i ruoli admin globali. Gli account demo hanno **segreti di test** fissi, così gli stessi codici QR funzionano dopo ogni ricostruzione. Scansiona il codice QR con un’app di autenticazione (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) o inserisci la chiave manualmente (a tempo, 6 cifre, 30 secondi). Gli account normali ricevono un segreto casuale quando configurano il TOTP nell’app.

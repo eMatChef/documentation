@@ -22,6 +22,7 @@ Réservé aux environnements de test. Toutes les commandes de démo sont bloqué
 | `materialverwaltung` | Gestion du matériel de démo avec structure d'organisation et rôles |
 | `grossanlass-event` | Grand événement (event) |
 | `grossanlass-camp` | Grand événement (camp) |
+| `grossanlass-setup` | Grand événement avec configuration initiale ouverte (non libéré, sans données de matériel ni de processus) |
 
 ## Exécuter les commandes
 

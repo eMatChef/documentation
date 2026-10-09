@@ -9,6 +9,7 @@ export const PAGE_GROUPS = [
   { de: 'hilfe/externe-ausleihe', en: 'help/external-loan', fr: 'aide/pret-externe', it: 'aiuto/prestito-esterno' },
   { de: 'entwicklung/testumgebung', en: 'development/test-environment', fr: 'developpement/environnement-de-test', it: 'sviluppo/ambiente-di-test' },
   { de: 'entwicklung/grossanlass-materialfluss', en: 'development/grossanlass-material-availability', fr: 'developpement/grossanlass-disponibilite-materiel', it: 'sviluppo/grossanlass-disponibilita-materiale' },
+  { de: 'entwicklung/grossanlass-einrichtung', en: 'development/grossanlass-setup', fr: 'developpement/grossanlass-configuration', it: 'sviluppo/grossanlass-configurazione' },
   { de: 'entwicklung/demo-seed', en: 'development/demo-seed', fr: 'developpement/seed-demo', it: 'sviluppo/seed-demo' },
 ]
 

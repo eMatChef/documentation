@@ -22,6 +22,7 @@ Demo-Seeds sind ausschliesslich für Testumgebungen. In **Production** sind alle
 | `materialverwaltung` | Demo-Materialverwaltung mit Organisationsstruktur und Rollen |
 | `grossanlass-event` | Grossanlass als Event |
 | `grossanlass-camp` | Grossanlass als Camp |
+| `grossanlass-setup` | Grossanlass mit offener Ersteinrichtung (nicht freigegeben, ohne Material- und Prozessdaten) |
 
 Weitere Schlüssel gibt es nicht; ein unbekannter Schlüssel wird mit der Liste der bekannten abgewiesen.
 
