@@ -66,6 +66,20 @@ Le scénario de démo `grossanlass-setup` crée le grand événement **pas encor
 | `ga-cmw` | Co-chef du matériel | configure, ne voit **pas** le bouton de libération |
 | `ga-bereich`, `ga-lw`, `ga-helfer` | Direction de secteur, logistique, aide | tableau de bord avec avis seulement, aucun accès aux fonctions du grand événement |
 
+**Matrice rôles et scénarios :** Les mêmes comptes `ga-*` sont membres des trois grands événements, chacun avec son rôle (aucun nouveau compte). Choisis le département dans le menu utilisateur ; celui qui apparaît d'abord à la connexion dépend du dernier département utilisé (l'étoile principale de ces comptes se trouve sur l'ancien « old-Demo Grossanlass » renommé).
+
+| Compte | Rôle | Événement (libéré, type événement) | Camp (libéré, type camp) | Configuration (non libérée) |
+|---|---|---|---|---|
+| `ga-mw` | Chef du matériel | administration complète | administration complète | configurer et **libérer** |
+| `ga-cmw` | Co-chef du matériel | administration | administration | configurer, **pas** libérer |
+| `ga-ok` | Direction OK | aperçu, validations | aperçu, validations | configurer et **libérer** |
+| `ga-bereich` | Direction de secteur | son secteur | secteur « Lagergruppen » (direction) | **verrouillé** |
+| `ga-komm`, `ga-spon` | Communication, sponsoring | fonctions de boîte mail | fonctions de boîte mail | **verrouillé** |
+| `ga-lw`, `ga-clw` | Logistique, co-logistique | logistique | logistique | **verrouillé** |
+| `ga-helfer` | Aide | ses engagements | groupe A (membre) | **verrouillé** |
+
+Le camp a en plus ses propres comptes `camp-*` (chef du matériel, logistique, direction de secteur, aide). Les droits de chaque rôle suivent inchangés la matrice de rôles existante ; seule l'appartenance aux trois événements est nouvelle.
+
 **Déroulement (en tant que `ga-mw`) :**
 
 1. Se connecter et choisir le département « Demo Grossanlass Einrichtung » dans le menu utilisateur (les comptes `ga-*` n'y sont pas principaux).

@@ -66,6 +66,20 @@ Lo scenario demo `grossanlass-setup` crea il grande evento **non ancora rilascia
 | `ga-cmw` | Co-responsabile materiale | configura, **non** vede il pulsante di rilascio |
 | `ga-bereich`, `ga-lw`, `ga-helfer` | Direzione di settore, logistica, aiuto | solo dashboard con avviso, nessun accesso alle funzioni del grande evento |
 
+**Matrice ruoli e scenari:** Gli stessi account `ga-*` sono membri di tutti e tre i grandi eventi, ciascuno con il proprio ruolo (nessun nuovo account). Scegli il reparto nel menu utente; quale compare per primo al login dipende dall'ultimo reparto usato (la stella principale di questi account si trova sul vecchio «old-Demo Grossanlass» rinominato).
+
+| Account | Ruolo | Evento (rilasciato, tipo evento) | Campo (rilasciato, tipo campo) | Configurazione (non rilasciata) |
+|---|---|---|---|---|
+| `ga-mw` | Responsabile materiale | amministrazione completa | amministrazione completa | configurare e **rilasciare** |
+| `ga-cmw` | Co-responsabile materiale | amministrazione | amministrazione | configurare, **non** rilasciare |
+| `ga-ok` | Direzione OK | panoramica, approvazioni | panoramica, approvazioni | configurare e **rilasciare** |
+| `ga-bereich` | Direzione di settore | proprio settore | settore «Lagergruppen» (direzione) | **bloccato** |
+| `ga-komm`, `ga-spon` | Comunicazione, sponsoring | funzioni casella | funzioni casella | **bloccato** |
+| `ga-lw`, `ga-clw` | Logistica, co-logistica | logistica | logistica | **bloccato** |
+| `ga-helfer` | Aiuto | propri impieghi | gruppo A (membro) | **bloccato** |
+
+Il campo ha inoltre propri account `camp-*` (responsabile materiale, logistica, direzione di settore, aiuto). I diritti di ogni ruolo seguono invariati la matrice dei ruoli esistente; è nuova solo l'appartenenza a tutti e tre gli eventi.
+
 **Sequenza (come `ga-mw`):**
 
 1. Accedere e scegliere il reparto «Demo Grossanlass Einrichtung» nel menu utente (gli account `ga-*` lì non sono principali).

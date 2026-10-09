@@ -67,6 +67,20 @@ Das Demo-Szenario `grossanlass-setup` legt den **noch nicht freigegebenen** Gros
 | `ga-cmw` | Co-Materialchef | richtet ein, sieht **keinen** Freigabe-Knopf |
 | `ga-bereich`, `ga-lw`, `ga-helfer` | Bereichsleitung, Logistikwart, Helfer | nur Dashboard mit Hinweis, kein Zugang zu Grossanlass-Funktionen |
 
+**Rollen- und Szenario-Matrix:** Dieselben `ga-*`-Konten sind in allen drei Grossanlässen Mitglied, jeweils mit ihrer Rolle (keine Konto-Neuanlage). Das Department wählst du im Benutzermenü; welches beim Login zuerst erscheint, hängt vom zuletzt benutzten Department ab (der Primär-Stern liegt bei den Konten auf dem umbenannten Altbestand «old-Demo Grossanlass»).
+
+| Konto | Rolle | Event (freigegeben, Typ Event) | Camp (freigegeben, Typ Camp) | Einrichtung (nicht freigegeben) |
+|---|---|---|---|---|
+| `ga-mw` | Materialchef | volle Verwaltung | volle Verwaltung | einrichten und **freigeben** |
+| `ga-cmw` | Co-Materialchef | Verwaltung | Verwaltung | einrichten, **nicht** freigeben |
+| `ga-ok` | OK-Leitung | Übersicht, Freigaben | Übersicht, Freigaben | einrichten und **freigeben** |
+| `ga-bereich` | Bereichsleitung | eigenes Ressort | Ressort «Lagergruppen» (Leitung) | **gesperrt** |
+| `ga-komm`, `ga-spon` | Kommunikation, Sponsoring | Postfach-Funktionen | Postfach-Funktionen | **gesperrt** |
+| `ga-lw`, `ga-clw` | Logistikwart, Co-Logistikwart | Logistik | Logistik | **gesperrt** |
+| `ga-helfer` | Helfer | eigene Einsätze | Gruppe A (Mitglied) | **gesperrt** |
+
+Im Camp gibt es zusätzlich die eigenen Konten `camp-*` (Materialchef, Logistikwart, Bereichsleitung, Helfer). Die Rechte der einzelnen Rollen folgen unverändert der bestehenden Grossanlass-Rollenmatrix; neu ist nur die Mitgliedschaft in allen drei Anlässen.
+
 **Klickfolge (als `ga-mw`):**
 
 1. Anmelden, im Benutzermenü das Department «Demo Grossanlass Einrichtung» wählen (die `ga-*`-Konten sind dort nicht primär).

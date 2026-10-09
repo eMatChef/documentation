@@ -66,6 +66,20 @@ The demo scenario `grossanlass-setup` creates the **not yet released** large eve
 | `ga-cmw` | Co-material lead | sets up, sees **no** release button |
 | `ga-bereich`, `ga-lw`, `ga-helfer` | Area lead, logistics, helper | dashboard with notice only, no access to large event functions |
 
+**Role and scenario matrix:** The same `ga-*` accounts are members of all three large events, each with its role (no new accounts). Choose the department in the user menu; which one appears first at login depends on the last used department (the primary star of these accounts sits on the renamed legacy “old-Demo Grossanlass”).
+
+| Account | Role | Event (released, type event) | Camp (released, type camp) | Setup (not released) |
+|---|---|---|---|---|
+| `ga-mw` | Material lead | full administration | full administration | set up and **release** |
+| `ga-cmw` | Co-material lead | administration | administration | set up, **not** release |
+| `ga-ok` | OK lead | overview, approvals | overview, approvals | set up and **release** |
+| `ga-bereich` | Area lead | own area | area “Lagergruppen” (lead) | **locked** |
+| `ga-komm`, `ga-spon` | Communication, sponsoring | mailbox functions | mailbox functions | **locked** |
+| `ga-lw`, `ga-clw` | Logistics, co-logistics | logistics | logistics | **locked** |
+| `ga-helfer` | Helper | own assignments | group A (member) | **locked** |
+
+The camp also has its own `camp-*` accounts (material lead, logistics, area lead, helper). The rights of each role follow the existing large event role matrix unchanged; only the membership in all three events is new.
+
 **Click path (as `ga-mw`):**
 
 1. Log in and choose the department “Demo Grossanlass Einrichtung” in the user menu (the `ga-*` accounts are not primary there).
