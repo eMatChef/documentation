@@ -65,7 +65,7 @@ export default defineConfig({
           },
           {
             text: 'Entwicklung',
-            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }],
+            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }, { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' }],
           },
         ],
         outline: { label: 'Auf dieser Seite' },
