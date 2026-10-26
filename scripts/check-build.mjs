@@ -70,7 +70,8 @@ for (const l of LANGS) {
     const p = join(d, n)
     return statSync(p).isDirectory() ? walkMd(p, `${rel}${n}/`) : n.endsWith('.md') ? [`${rel}${n.slice(0, -3)}`] : []
   })
-  for (const page of walkMd(join(root, l))) if (page !== 'index' && !mapped.has(page)) errors.push(`lang-paths: ${l}/${page}.md ist keiner Gruppe zugeordnet`)
+  // Deutsch ist die Quellsprache: nur deutsche Seiten ohne Zuordnung sind erlaubt (Sprachumschalter führt dann auf die Startseite).
+  for (const page of walkMd(join(root, l))) if (l !== 'de' && page !== 'index' && !mapped.has(page)) errors.push(`lang-paths: ${l}/${page}.md ist keiner Gruppe zugeordnet`)
 }
 
 // Testumgebung bleibt aus der Sitemap.
