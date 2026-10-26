@@ -45,6 +45,7 @@ export default defineConfig({
             items: [
               { text: 'Was ist eMatChef?', link: '/de/' },
               { text: 'Touren und Hilfe', link: '/de/hilfe/tours-und-hilfe' },
+              { text: 'So funktioniert die Hilfe', link: '/de/hilfe/so-funktioniert-die-hilfe' },
             ],
           },
           {
@@ -56,7 +57,7 @@ export default defineConfig({
           },
           {
             text: 'Entwicklung',
-            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }, { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' }],
+            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }, { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' }, { text: 'eMatHelp erweitern', link: '/de/entwicklung/ematchelp-erweitern' }],
           },
         ],
         outline: { label: 'Auf dieser Seite' },
