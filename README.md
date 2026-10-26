@@ -15,17 +15,17 @@ Technische Details gehören nicht hierher, sondern ins Hauptrepo. Hier wird nur 
 ## Struktur
 
 ```text
-de/ en/ fr/ it/     Sprachen. Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein.
-.vitepress/         Konfiguration (Navigation/Sidebar je Sprache) und Daten-Loader
+de/                 Seiten, nur Deutsch (/ leitet nach /de/).
+.vitepress/         Konfiguration (Navigation/Sidebar) und Daten-Loader
 public/             robots.txt, llms.txt, index.html
 scripts/            Demo-Daten-Import, Integritätsprüfung
 demo-source.json    Quelle der Demo-Konten im Hauptrepo (Ref + Pfad)
 images/             (bei Bedarf) Screenshots, je Bereich: profile/, material/, activities/, grossanlass/, ...
 ```
 
-Seiten und Ordner entstehen mit den tatsächlich vorhandenen Funktionen, keine leeren Platzhalter. Neue Seite: Datei in
-allen vier Sprachordnern anlegen (Sprachen ohne Übersetzung nicht entfernen) und in `.vitepress/config.ts` in die Sidebar
-der jeweiligen Sprache eintragen (Links mit Sprachpräfix, z. B. `/de/hilfe/...`).
+Seiten und Ordner entstehen mit den tatsächlich vorhandenen Funktionen, keine leeren Platzhalter. Neue Seite: Datei unter `de/` anlegen und in
+`.vitepress/config.ts` in die Sidebar eintragen (Links mit Präfix, z. B. `/de/hilfe/...`). Die Dokumentation wird nur noch auf
+Deutsch geschrieben; frühere englische, französische und italienische Seiten stehen in der Git-Historie.
 Screenshots gehören nach `images/<bereich>/` in dieses Repository, nie manuell auf den Server.
 Weblate gilt nur für die App-UI, nicht für diese Seiten.
 
