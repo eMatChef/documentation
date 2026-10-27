@@ -51,6 +51,8 @@ Alle Demo-Konten haben das Passwort **<code>{{ data.password }}</code>**. Die Ad
 
 Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materialchef, `cmw` Co-Materialchef, `dc` Departmentchef, `l1`–`l3` Leader, `u` User, `komm` Kommunikation, `spon` Sponsoring, `lw`/`clw` Logistikwart, `bl` Bereichsleitung.
 
+In der Datenbank tragen die Mitgliedschaften qualifizierte Rollen: im normalen Department `dep-mw`, `dep-dc`, `dep-l1`–`dep-l3`, `dep-u`, im Grossanlass `ga-mw`, `ga-cmw`, `ga-dc`, `ga-komm`, `ga-spon`, `ga-lw`, `ga-clw`, `ga-bl`, `ga-hv`, `ga-subhv`, `ga-u`, `ga-b` (GA-Benutzer), `ga-h` (Helfer). Die obigen Kürzel sind die Kurzform, wie sie die Oberfläche und die Konto-Adressen verwenden. `sa`, `org` und `sub` sind Adminrollen am Profil (höchstens eine je Profil; der Superadmin ersetzt `org`/`sub`).
+
 **Globale Rollen und Kontexte:** `sa`, `org` und `sub` sind globale Rollen, keine Department-Rollen: Sie erhalten nie automatisch eine Materialchef-Rolle. Im Benutzermenü stehen sie unter «Verwaltung» (Superadmin: globale Administration; Orgchef/Suborgchef: je eine Organisation oder ein Department, das ihnen ausdrücklich zugewiesen wurde, samt Unterstruktur). Ohne Zuweisung haben Orgchef und Suborgchef keine Verwaltungsrechte. Darunter stehen die normalen Mitgliedschaften mit ihrer tatsächlichen Rolle (z. B. `superadmin`: `u` in der Materialverwaltung, `lw` im Grossanlass Event). In den Demo-Daten verwaltet `orgchef` den *Demo Kantonalverband* und die Organisation *Grossanlass Camp*, `suborgchef` die *Demo Abteilung Süd* und die Organisation *Grossanlass Event*.
 
 

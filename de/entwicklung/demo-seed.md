@@ -91,6 +91,14 @@ docker compose exec backend php bin/console app:demo:verify --all
 
 Bei Verstössen werden sie je Szenario aufgelistet und der Exit-Code ist ungleich 0. Das eignet sich als Prüfschritt in Skripten.
 
+### `app:integrity:check`
+
+Lesende Gesamtprüfung nach einem Neuaufbau oder Seeding: Rollen passen zum Department-Typ, höchstens eine Adminrolle je Profil, alle IDs entsprechen dem Register, alle QR-Codes haben ein gültiges Prüfzeichen. Verstösse werden aufgelistet, der Exit-Code ist dann ungleich 0.
+
+```bash
+docker compose exec backend php bin/console app:integrity:check
+```
+
 ### `app:demo:status`
 
 Nur lesend, keine Optionen. Zeigt je Szenario Department (mit ID), Demo-Zeit, Offset in Sekunden, Anzahl Ledger-Einträge und ob ein Reset möglich ist.
