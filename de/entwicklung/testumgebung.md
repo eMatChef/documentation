@@ -49,7 +49,7 @@ Alle Demo-Konten haben das Passwort **<code>{{ data.password }}</code>**. Die Ad
   </tbody>
 </table>
 
-Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materialchef, `cmw` Co-Materialchef, `dc` Departmentchef, `l1`–`l3` Leader, `u` User, `komm` Kommunikation, `spon` Sponsoring, `lw`/`clw` Logistikwart, `bl` Bereichsleitung.
+Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materialchef, `cmw` Co-Materialchef, `dc` Departmentchef, `l1`–`l3` Leader, `u` User, `komm` Kommunikation, `spon` Sponsoring, `hv` Helferverantwortlicher, `subhv` Co-Verantwortlicher Helferpool, `b` GA-Benutzer, `archiveviewer` Archiv-Leser (nur lesen), `lw`/`clw` Logistikwart, `bl` Bereichsleitung.
 
 In der Datenbank tragen die Mitgliedschaften qualifizierte Rollen: im normalen Department `dep-mw`, `dep-dc`, `dep-l1`–`dep-l3`, `dep-u`, im Grossanlass `ga-mw`, `ga-cmw`, `ga-dc`, `ga-komm`, `ga-spon`, `ga-lw`, `ga-clw`, `ga-bl`, `ga-hv`, `ga-subhv`, `ga-u`, `ga-b` (GA-Benutzer), `ga-h` (Helfer). Die obigen Kürzel sind die Kurzform, wie sie die Oberfläche und die Konto-Adressen verwenden. `sa`, `org` und `sub` sind Adminrollen am Profil (höchstens eine je Profil; der Superadmin ersetzt `org`/`sub`).
 
@@ -93,6 +93,52 @@ Im Camp gibt es zusätzlich die eigenen Konten `camp-*` (Materialchef, Logistikw
 6. Zurück zum Dashboard: «Einrichtung freigeben» ist erst jetzt aktiv. Nach der Freigabe erscheint die normale, rollenabhängige Navigation.
 
 **Prüfen:** Mit `ga-cmw` fehlt der Freigabe-Knopf (die API antwortet 403). Mit `ga-lw` oder `ga-bereich` führt jede Seite ausser dem Dashboard zurück dorthin, und die Grossanlass-API antwortet 403 mit `grossanlass_setup_pending`. Die Tour lässt sich über Hilfe → Touren neu starten; ihr Fortschritt ist vom Freigabestatus unabhängig. Details: [Grossanlass: Ersteinrichtung](/de/entwicklung/grossanlass-einrichtung). Wird das Szenario von Hand freigegeben, setzt ein erneuter Sync es nicht zurück, sondern meldet eine Abweichung.
+
+## Demo-Szenarien, Fachzeit und Zeitleiste
+
+Es gibt vier feste Szenarien, alle in der gemeinsamen Organisation «Demo Organisation». Alle Zeiten sind feste Daten im Jahr 2027 (lokale Wandzeit), nie aus dem heutigen Datum berechnet.
+
+| Szenario | Department | Uhr beginnt | Anlasszeitraum |
+|---|---|---|---|
+| Materialverwaltung | normales Department | 1.3.2027 09:00 | – (44 Beispiel-Aktivitäten, siehe unten) |
+| `grossanlass-event` | Demo Grossanlass Event | 4.4.2027 16:00 | 19.5.2027 13:00 bis 23.6.2027 12:00 (Aufbau bis 4.6., Durchführung bis 6.6., Abbau bis 23.6.) |
+| `grossanlass-camp` | Demo Grossanlass Camp | 12.5.2027 09:00 | 12.7.2027 08:00 bis 2.8.2027 17:00 (Aufbau bis 17.7., Lagerbetrieb bis 31.7., Abbau bis 2.8.) |
+| `grossanlass-setup` | Demo Grossanlass Einrichtung | Anlassbeginn minus 5 Tage, 09:00 | relativ zum Seed-Tag (noch nicht freigegeben) |
+
+**Fachzeit im Kopfbereich:** In den Demo-Departments steht neben dem Benutzermenü die Fachzeit (DEMO). Die Uhr läuft ab der eingestellten Zeit weiter. Mit der **Schnellwahl** (5 und 2 Monate vorher, Aufbau, während des Anlasses, Abbau, 2 Monate danach), Datum und Uhrzeit oder ±1 Stunde/±1 Tag springst du an einen Zeitpunkt. Du siehst dann nur, was bis dahin geschehen ist: Der Seed ist eine **Zeitleiste** von Schritten, die über die echten Dienste laufen.
+
+**Beispiel Event:** Im Januar 2027 entstehen die Bauaufträge und Orte, Mitte Januar die Materialwünsche, im Februar Aufgaben, Fahrzeugbedarfe und Beschaffungspositionen, im März die Helfer im Pool samt Verfügbarkeit, Personalbedarf und Zuteilungen, die Anfragen an Firmen mit ihren Offerten und die Annahme der Wünsche, am 1.4. die Bestellung Holz. Disposition, geplante Abholung und Aufbau folgen im Mai.
+
+**Rückwärts springen:** Liegt der Zeitpunkt vor bereits gespielten Schritten, erscheint eine **Warnung**: Die Demo wird auf den Seed zurückgesetzt und bis zum gewählten Zeitpunkt neu aufgebaut; eigene Änderungen im Demo-Department gehen verloren. Erst nach der Bestätigung wird zurückgesetzt. Beim Event und beim Camp geschieht das über einen Reset, der nur Seed-Inhalt dieses Demo-Departments löscht; liegen in einer nicht eingeordneten Tabelle Daten dieses Departments, bricht der Reset ab, ohne etwas zu löschen. Auf Staging und Production ist das Löschen gesperrt.
+
+**Normales Department:** Es hat keine Zeitleiste. Stattdessen zeigt es für jeden Typ (`activity`, `external`, `camp`, `event`) und jeden Status, den der Typ kennt, **ein festes Beispiel** (44 Aktivitäten: je 10 für Aktivität und Extern, je 12 für Lager und Anlass, die zusätzlich die Transportstufen kennen). Name und QR-Code sind fest («Beispiel Lager: Am Anlass»).
+
+**Hinweis zu den Konten:** `ga-hv`, `ga-subhv`, `ga-b` und `ga-archiv` sind im Camp und in der Einrichtung Mitglied. `orgchef` hat Admin-Kontext im Camp, in der Einrichtung und im Kantonalverband, `suborgchef` im Event samt Gast-Abteilung und in der Abteilung Süd.
+
+## Befehle für die Seeds
+
+Aufruf im Backend-Container (`docker compose exec backend php bin/console …`), `--scenario=<Schlüssel>` oder `--all`:
+
+| Befehl | Wirkung |
+|---|---|
+| `app:demo:sync` | legt fehlende Demo-Daten additiv an, überschreibt weder Zustände noch die Uhr |
+| `app:demo:verify` | prüft nur lesend, ob der Seed zum Stand der Uhr passt |
+| `app:demo:status` | zeigt Stand und Uhr der Szenarien |
+| `app:demo:reset` | setzt ein Szenario zurück (nur lokal bzw. mit Freigabe; Details siehe [Demo-Seed](./demo-seed)) |
+| `app:demo:advance` | spielt erreichte Zeitleisten-Schritte ab, wenn die Uhr von selbst weiterläuft (Cron, nur Develop und lokal) |
+
+Nach einem Neuaufbau der Datenbank: Migrationen ausführen, `app:demo:sync --all`, `app:demo:verify --all` und `app:integrity:check`.
+
+## Angemeldete E2E-Läufe vorbereiten
+
+Playwright-Läufe, die angemeldet sein müssen, brauchen eine **isolierte Datenbank** (Name `val_…` oder `…_test`, nie die Entwicklungs- oder Produktionsdatenbank) und die Demo-Konten der Seeds:
+
+1. Eigene Datenbank anlegen, Migrationen ausführen, `app:demo:sync --all`.
+2. Konten ohne MFA verwenden (`ga-mw`, `ga-ok`, `ga-bereich`, `matwart`, `depchef`, `leader1`, `camp-mw` …); Passwort siehe oben. Die globalen Admin-Konten verlangen TOTP.
+3. Für Läufe, die Uploads schreiben, ein eigenes Verzeichnis setzen (`APP_UPLOADS_DIR`), damit parallele Läufe sich nicht stören.
+4. Zeitabhängige Specs springen zuerst mit der Fachzeit zum gewünschten Zeitpunkt (zum Beispiel Aufbau am 31.5.2027 14:00) und prüfen dann.
+
+Der Stand der angemeldeten Läufe steht in den offenen Fragen des Projekts; bisher sind nur öffentliche Läufe geprüft.
 
 ## Zwei-Faktor-Login (TOTP) der Admin-Demo-Konten
 
