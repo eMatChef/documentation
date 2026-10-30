@@ -129,16 +129,29 @@ Aufruf im Backend-Container (`docker compose exec backend php bin/console …`),
 
 Nach einem Neuaufbau der Datenbank: Migrationen ausführen, `app:demo:sync --all`, `app:demo:verify --all` und `app:integrity:check`.
 
-## Angemeldete E2E-Läufe vorbereiten
+## Angemeldete E2E-Läufe
 
-Playwright-Läufe, die angemeldet sein müssen, brauchen eine **isolierte Datenbank** (Name `val_…` oder `…_test`, nie die Entwicklungs- oder Produktionsdatenbank) und die Demo-Konten der Seeds:
+Playwright-Läufe, die angemeldet sein müssen, laufen mit den Demo-Konten der Seeds gegen eine **isolierte Umgebung**, nie gegen die Entwicklungs- oder Produktionsdatenbank:
 
-1. Eigene Datenbank anlegen, Migrationen ausführen, `app:demo:sync --all`.
-2. Konten ohne MFA verwenden (`ga-mw`, `ga-ok`, `ga-bereich`, `matwart`, `depchef`, `leader1`, `camp-mw` …); Passwort siehe oben. Die globalen Admin-Konten verlangen TOTP.
-3. Für Läufe, die Uploads schreiben, ein eigenes Verzeichnis setzen (`APP_UPLOADS_DIR`), damit parallele Läufe sich nicht stören.
-4. Zeitabhängige Specs springen zuerst mit der Fachzeit zum gewünschten Zeitpunkt (zum Beispiel Aufbau am 31.5.2027 14:00) und prüfen dann.
+1. **Datenbank:** eigene Datenbank (Name `val_…` oder `…_test`) im Postgres anlegen, Migrationen ausführen, `app:demo:sync --all`, `app:demo:advance --all`, `app:demo:verify --all`.
+2. **Backend:** zweiter Backend-Container desselben Images auf Port 8083 mit `DATABASE_URL` auf diese Datenbank, `AUTH_COOKIE_SECURE=0`, `APP_FRONTEND_URL=http://app.ematchef.test:5199`, `APP_DISPLAY_URL=http://display.ematchef.test:5199` und **eigenem Uploads-Verzeichnis** (`APP_UPLOADS_DIR`), damit parallele Läufe sich nicht stören.
+3. **Frontend:** Vite auf Port 5199 mit `VITE_API_PROXY_TARGET=http://127.0.0.1:8083` (Entwicklungsserver vom Host, nicht der Compose-Container).
+4. **Konten ohne MFA:** `ga-mw` (Grossanlass, Verwaltung), `matwart` (normales Department), `camp-mw`; Passwort siehe oben. Die globalen Admin-Konten verlangen TOTP.
+5. **Umgebungsvariablen der Specs:**
 
-Der Stand der angemeldeten Läufe steht in den offenen Fragen des Projekts; bisher sind nur öffentliche Läufe geprüft.
+| Variable | Wert |
+|---|---|
+| `E2E_BASE_URL` | `http://app.ematchef.test:5199` |
+| `E2E_DISPLAY_URL` | `http://display.ematchef.test:5199` (Anzeige-Host für Kopplung und Kiosk-Ansicht; `ga-build-demo` und `display-layout` brauchen ihn) |
+| `E2E_HOST_RESOLVER` | `MAP *.ematchef.test 127.0.0.1, MAP ematchef.test 127.0.0.1` |
+| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD` | `ga-mw@demo.ematchef.ch` und das Demo-Passwort |
+| `E2E_GA_DEPT`, `E2E_DEPARTMENT_ID` | ID des Departments «Demo Grossanlass Event» in der isolierten Datenbank |
+| `E2E_NORMAL_DEPT`, `E2E_FOREIGN_DEPT` | ID von «Demo Materialverwaltung» bzw. eines Departments ohne Mitgliedschaft des Kontos |
+| `E2E_DISPLAY_STUDIO`, `E2E_DISPLAY_LAYOUT`, `E2E_GA_DEMO`, `E2E_GA_BUILD` | je `1` schaltet die Specs `display-studio`, `display-layout`, `ga-event-demo`, `ga-build-demo` frei |
+
+6. **Fachzeit:** Zeitabhängige Specs springen über die Schnellwahl der Uhr. Ein Sprung hinter bereits gespielte Schritte fragt in der Oberfläche nach («Zurücksetzen und springen»); die Specs bestätigen diese Rückfrage. Vor dem 1. Februar 2027 gibt es im Event noch keine Aufgaben.
+
+Stand (2026-10-30): Die vier Specs laufen mit diesem Aufbau durch. Weitere angemeldete Specs folgen demselben Muster.
 
 ## Zwei-Faktor-Login (TOTP) der Admin-Demo-Konten
 
