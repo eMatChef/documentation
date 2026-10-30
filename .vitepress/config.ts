@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
+
+// Seitenhilfe: von der App erzeugt (eMatChef: scripts/gen-help-docs.mjs), nicht von Hand ändern.
+const helpSidebar = JSON.parse(readFileSync(new URL('./help-sidebar.json', import.meta.url), 'utf8'))
 
 export default defineConfig({
   title: 'eMatChef Hilfe',
@@ -55,6 +59,7 @@ export default defineConfig({
               { text: 'Externe Ausleihe', link: '/de/hilfe/externe-ausleihe' },
             ],
           },
+          ...helpSidebar,
           {
             text: 'Entwicklung',
             items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }, { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' }, { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' }, { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' }, { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' }, { text: 'eMatHelp erweitern', link: '/de/entwicklung/ematchelp-erweitern' }],

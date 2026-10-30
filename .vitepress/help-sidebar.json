@@ -1,0 +1,202 @@
+[
+  {
+    "text": "Seitenhilfe Department",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Übersicht",
+        "link": "/de/hilfe/department/"
+      },
+      {
+        "text": "Dashboard",
+        "link": "/de/hilfe/department/dashboard"
+      },
+      {
+        "text": "Aktivitäten",
+        "link": "/de/hilfe/department/activities"
+      },
+      {
+        "text": "Packliste und Packen",
+        "link": "/de/hilfe/department/activityPack"
+      },
+      {
+        "text": "Materialien",
+        "link": "/de/hilfe/department/materials"
+      },
+      {
+        "text": "Buchhaltung",
+        "link": "/de/hilfe/department/accounting"
+      },
+      {
+        "text": "Ansprechpartner",
+        "link": "/de/hilfe/department/contacts"
+      },
+      {
+        "text": "Aufgaben",
+        "link": "/de/hilfe/department/tasks"
+      },
+      {
+        "text": "Nachrichtenzentrale",
+        "link": "/de/hilfe/department/notifications"
+      },
+      {
+        "text": "Suche",
+        "link": "/de/hilfe/department/search"
+      },
+      {
+        "text": "Werkstatt",
+        "link": "/de/hilfe/department/workshop"
+      },
+      {
+        "text": "Statistik",
+        "link": "/de/hilfe/department/statistics"
+      },
+      {
+        "text": "Lager",
+        "link": "/de/hilfe/department/devices"
+      },
+      {
+        "text": "E-Mail",
+        "link": "/de/hilfe/department/mail"
+      },
+      {
+        "text": "Verwaltung",
+        "link": "/de/hilfe/department/verwaltung"
+      },
+      {
+        "text": "Profil",
+        "link": "/de/hilfe/department/profile"
+      }
+    ]
+  },
+  {
+    "text": "Seitenhilfe Grossanlass",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Übersicht",
+        "link": "/de/hilfe/grossanlass/"
+      },
+      {
+        "text": "Grossanlass – Überblick",
+        "link": "/de/hilfe/grossanlass/overview"
+      },
+      {
+        "text": "Stammdaten",
+        "link": "/de/hilfe/grossanlass/stammdaten"
+      },
+      {
+        "text": "Ressorts",
+        "link": "/de/hilfe/grossanlass/ressorts"
+      },
+      {
+        "text": "Standorte",
+        "link": "/de/hilfe/grossanlass/standorte"
+      },
+      {
+        "text": "Kategorien",
+        "link": "/de/hilfe/grossanlass/kategorien"
+      },
+      {
+        "text": "Anfragen & E-Mail",
+        "link": "/de/hilfe/grossanlass/anfragenEmail"
+      },
+      {
+        "text": "Teilnehmer",
+        "link": "/de/hilfe/grossanlass/teilnehmer"
+      },
+      {
+        "text": "Freigabe",
+        "link": "/de/hilfe/grossanlass/freigabe"
+      },
+      {
+        "text": "Wünsche & Ideen",
+        "link": "/de/hilfe/grossanlass/wuensche"
+      },
+      {
+        "text": "Bauaufträge",
+        "link": "/de/hilfe/grossanlass/bauauftraege"
+      },
+      {
+        "text": "Mein Ressort",
+        "link": "/de/hilfe/grossanlass/meinRessort"
+      },
+      {
+        "text": "Bedarf",
+        "link": "/de/hilfe/grossanlass/bedarf"
+      },
+      {
+        "text": "Anfragen",
+        "link": "/de/hilfe/grossanlass/anfragen"
+      },
+      {
+        "text": "Offerten",
+        "link": "/de/hilfe/grossanlass/offerten"
+      },
+      {
+        "text": "Absprachen",
+        "link": "/de/hilfe/grossanlass/zusagen"
+      },
+      {
+        "text": "Bestellungen",
+        "link": "/de/hilfe/grossanlass/bestellungen"
+      },
+      {
+        "text": "Kosten",
+        "link": "/de/hilfe/grossanlass/kosten"
+      },
+      {
+        "text": "Helferpool",
+        "link": "/de/hilfe/grossanlass/helferpool"
+      },
+      {
+        "text": "Wareneingang",
+        "link": "/de/hilfe/grossanlass/wareneingang"
+      },
+      {
+        "text": "Planungsübersicht",
+        "link": "/de/hilfe/grossanlass/planungsuebersicht"
+      },
+      {
+        "text": "Aufgaben",
+        "link": "/de/hilfe/grossanlass/aufgaben"
+      },
+      {
+        "text": "Meine Einsätze",
+        "link": "/de/hilfe/grossanlass/einsaetze"
+      },
+      {
+        "text": "Disposition",
+        "link": "/de/hilfe/grossanlass/dispatch"
+      },
+      {
+        "text": "Fahrzeuge",
+        "link": "/de/hilfe/grossanlass/vehicles"
+      },
+      {
+        "text": "Material im Anlass",
+        "link": "/de/hilfe/grossanlass/materialflow"
+      },
+      {
+        "text": "Werkstatt",
+        "link": "/de/hilfe/grossanlass/werkstatt"
+      },
+      {
+        "text": "Anzeigen",
+        "link": "/de/hilfe/grossanlass/displays"
+      },
+      {
+        "text": "Shop",
+        "link": "/de/hilfe/grossanlass/shop"
+      },
+      {
+        "text": "Abschluss",
+        "link": "/de/hilfe/grossanlass/abschluss"
+      },
+      {
+        "text": "Gast-Sicht",
+        "link": "/de/hilfe/grossanlass/gastVorschau"
+      }
+    ]
+  }
+]
