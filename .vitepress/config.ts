@@ -42,7 +42,13 @@ export default defineConfig({
             text: 'Anleitung',
             items: [
               { text: 'Hilfe', link: '/de/hilfe/aktivitaet-anlegen' },
-              { text: 'Entwicklung', items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }] },
+              {
+                text: 'Entwicklung',
+                items: [
+                  { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+                  { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+                ],
+              },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -65,7 +71,10 @@ export default defineConfig({
           },
           {
             text: 'Entwicklung',
-            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }],
+            items: [
+              { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+              { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+            ],
           },
         ],
         outline: { label: 'Auf dieser Seite' },
@@ -91,7 +100,10 @@ export default defineConfig({
             text: 'Guides',
             items: [
               { text: 'Help', link: '/en/help/create-activity' },
-              { text: 'Development', items: [{ text: 'Test environment', link: '/en/development/test-environment' }] },
+              { text: 'Development', items: [
+              { text: 'Test environment', link: '/en/development/test-environment' },
+              { text: 'MiData login', link: '/en/development/midata-login' },
+            ] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -114,7 +126,10 @@ export default defineConfig({
           },
           {
             text: 'Development',
-            items: [{ text: 'Test environment', link: '/en/development/test-environment' }],
+            items: [
+              { text: 'Test environment', link: '/en/development/test-environment' },
+              { text: 'MiData login', link: '/en/development/midata-login' },
+            ],
           },
         ],
         outline: { label: 'On this page' },
@@ -137,7 +152,10 @@ export default defineConfig({
             text: 'Guide',
             items: [
               { text: 'Aide', link: '/fr/aide/creer-une-activite' },
-              { text: 'Développement', items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }] },
+              { text: 'Développement', items: [
+              { text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' },
+              { text: 'Connexion MiData', link: '/fr/developpement/connexion-midata' },
+            ] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -160,7 +178,10 @@ export default defineConfig({
           },
           {
             text: 'Développement',
-            items: [{ text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' }],
+            items: [
+              { text: 'Environnement de test', link: '/fr/developpement/environnement-de-test' },
+              { text: 'Connexion MiData', link: '/fr/developpement/connexion-midata' },
+            ],
           },
         ],
         outline: { label: 'Sur cette page' },
@@ -187,7 +208,10 @@ export default defineConfig({
             text: 'Guida',
             items: [
               { text: 'Guida', link: '/it/aiuto/crea-attivita' },
-              { text: 'Sviluppo', items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }] },
+              { text: 'Sviluppo', items: [
+              { text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' },
+              { text: 'Accesso MiData', link: '/it/sviluppo/accesso-midata' },
+            ] },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -210,7 +234,10 @@ export default defineConfig({
           },
           {
             text: 'Sviluppo',
-            items: [{ text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' }],
+            items: [
+              { text: 'Ambiente di test', link: '/it/sviluppo/ambiente-di-test' },
+              { text: 'Accesso MiData', link: '/it/sviluppo/accesso-midata' },
+            ],
           },
         ],
         outline: { label: 'In questa pagina' },
