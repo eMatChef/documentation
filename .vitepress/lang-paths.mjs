@@ -8,6 +8,7 @@ export const PAGE_GROUPS = [
   { de: 'hilfe/aktivitaet-anlegen', en: 'help/create-activity', fr: 'aide/creer-une-activite', it: 'aiuto/crea-attivita' },
   { de: 'hilfe/externe-ausleihe', en: 'help/external-loan', fr: 'aide/pret-externe', it: 'aiuto/prestito-esterno' },
   { de: 'entwicklung/testumgebung', en: 'development/test-environment', fr: 'developpement/environnement-de-test', it: 'sviluppo/ambiente-di-test' },
+  { de: 'entwicklung/midata-login', en: 'development/midata-login', fr: 'developpement/connexion-midata', it: 'sviluppo/accesso-midata' },
 ]
 
 /**

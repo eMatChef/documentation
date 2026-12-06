@@ -31,7 +31,7 @@ Superadmin → **Einstellungen → Integrationen → MiData-Login (PBS)**:
 
 1. Issuer-URL, Client-ID (UID) und Client-Secret eintragen, «MiData-Login einschalten» aktivieren.
 2. Speichern. Jede Änderung muss mit dem zweiten Faktor (Authenticator-App) bestätigt werden, auch wenn kurz vorher schon bestätigt wurde.
-3. **Verbindung testen** prüft Erreichbarkeit, Issuer, Endpoints, Scopes, PKCE und Client-Authentifizierung und zeigt, was fehlt.
+3. **Verbindung testen** prüft Erreichbarkeit, Issuer, Endpoints, Scopes, PKCE und Client-Authentifizierung sowie, ob MiData Client-ID und Secret kennt, und zeigt, was fehlt. Passen Issuer und Applikation nicht zusammen (z. B. Client der Testinstanz mit Issuer `db.scout.ch`), wird diese Zeile rot.
 
 Das Secret wird verschlüsselt in der Datenbank gespeichert (Schlüssel aus `APP_SECRET`) und nie wieder angezeigt. Wird `APP_SECRET` geändert, muss das Secret neu eingetragen werden; die Seite weist darauf hin. Jede Änderung steht im Audit-Log (ohne Secret).
 
