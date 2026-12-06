@@ -39,6 +39,12 @@ Solange dort nichts gespeichert ist, gelten die Umgebungsvariablen `MIDATA_OAUTH
 
 Der MiData-Knopf auf der Login-Seite ist nur aktiv, wenn MiData konfiguriert und eingeschaltet ist.
 
+## Google-Login
+
+Im selben Bereich (Superadmin → Integrationen → **Google-Login**) lassen sich Client-ID, Secret und Redirect-URI des Google-OAuth-Clients pflegen, ebenfalls mit 2FA bei jeder Änderung. Der Client wird in der Google Cloud Console angelegt (APIs & Dienste → Anmeldedaten → OAuth-Client-ID, Typ Webanwendung). Autorisierte Weiterleitungs-URI: `https://<app-domain>/api/auth/google/callback`.
+
+Dieselbe Client-ID nutzt auch die Gmail-Anbindung der Grossanlässe; der Ein/Aus-Schalter betrifft nur den Login. Ohne gespeicherte Werte gelten `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` und `GOOGLE_OAUTH_REDIRECT_URI`. «Verbindung testen» prüft, ob Google Client-ID und Secret kennt.
+
 ## Fehlersuche
 
 - Fehlgeschlagene Logins stehen mit Grund im Backend-Log (`MiData OAuth callback rejected`), ohne Tokens oder Secrets. Typische Gründe: `invalid_client` (Client-ID oder Secret falsch), `invalid_grant` (Redirect-URI stimmt nicht), fehlende Scopes.
