@@ -42,7 +42,13 @@ export default defineConfig({
             text: 'Anleitung',
             items: [
               { text: 'Hilfe', link: '/de/hilfe/aktivitaet-anlegen' },
-              { text: 'Entwicklung', items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }] },
+              {
+                text: 'Entwicklung',
+                items: [
+                  { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+                  { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+                ],
+              },
             ],
           },
           { text: 'App', link: 'https://app.ematchef.ch' },
@@ -65,7 +71,10 @@ export default defineConfig({
           },
           {
             text: 'Entwicklung',
-            items: [{ text: 'Testumgebung', link: '/de/entwicklung/testumgebung' }],
+            items: [
+              { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+              { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+            ],
           },
         ],
         outline: { label: 'Auf dieser Seite' },
