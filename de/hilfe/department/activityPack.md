@@ -13,4 +13,4 @@ Packfortschritt einer Aktivität: was bereit ist, was fehlt und wo es liegt.
 - Offene Positionen bleiben sichtbar, bis sie gepackt oder ersetzt sind.
 - Mehrere Personen können gleichzeitig packen; der Stand wird live aktualisiert.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Packliste und Packen» mit Demo-Daten](/hilfe/department/activityPack.png)

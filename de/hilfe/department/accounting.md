@@ -13,4 +13,4 @@ Kosten und Budget: Kostenstellen, Buchungen, Gruppen- und Materialkosten, Abschr
 - Gruppen- und Materialkosten zeigen, wo das Geld bleibt.
 - Das Budget vergleicht Planung und Ist; die Abschreibung verteilt Anschaffungen über die Nutzungsdauer.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Buchhaltung» mit Demo-Daten](/hilfe/department/accounting.png)

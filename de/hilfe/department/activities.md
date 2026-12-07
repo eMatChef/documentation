@@ -13,4 +13,4 @@ Aktivitäten planen, Material zuweisen, Packlisten und Abläufe verwalten.
 - Im Detail weist du Material zu; Verfügbarkeit und Konflikte werden angezeigt.
 - Aus der Aktivität erstellst du die Packliste und siehst Kosten und Aufgaben.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Aktivitäten» mit Demo-Daten](/hilfe/department/activities.png)

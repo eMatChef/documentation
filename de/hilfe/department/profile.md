@@ -13,4 +13,4 @@ Deine Angaben, Sicherheit, E-Mail-Adressen, verknüpfte Anmeldungen und Departme
 - E-Mail-Adressen und verknüpfte Anmeldungen (z. B. Google) verwaltest du in eigenen Reitern.
 - Unter «Departments» siehst du, wo du Mitglied bist, und wechselst das aktive Department.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Profil» mit Demo-Daten](/hilfe/department/profile.png)

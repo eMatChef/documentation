@@ -13,4 +13,4 @@ Kontakte zu Firmen und Personen, die dein Department braucht.
 - Kontakte sind mit Lieferanten, Aktivitäten und Aufgaben verknüpfbar.
 - Änderungen sind für alle Berechtigten im Department sichtbar.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Ansprechpartner» mit Demo-Daten](/hilfe/department/contacts.png)
