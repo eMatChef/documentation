@@ -13,4 +13,4 @@ Defekte und Reparaturen: melden, zuweisen, erledigen.
 - Die Werkstatt weist Reparaturen zu und hält den Stand fest.
 - Repariertes Material ist danach wieder verfügbar.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Werkstatt» mit Demo-Daten](/hilfe/department/workshop.png)

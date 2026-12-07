@@ -13,4 +13,4 @@ Eine Suche über Material, Aktivitäten, Kontakte und mehr.
 - Ein Klick auf einen Treffer öffnet die Detailseite.
 - Du siehst nur, was du im aktuellen Department sehen darfst.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Suche» mit Demo-Daten](/hilfe/department/search.png)

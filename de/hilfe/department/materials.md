@@ -13,4 +13,4 @@ Das Inventar deines Departments: einzelne Artikel, Kombos, Verbrauchsmaterial, E
 - Im Materialdetail siehst du Bestand, Standort, QR-Code, Reservationen und Zustand.
 - Neues Material legst du über Vorlagen an; Etiketten druckst du direkt aus der Liste.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Materialien» mit Demo-Daten](/hilfe/department/materials.png)
