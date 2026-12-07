@@ -13,4 +13,4 @@ Dein Einstieg: offene Aufgaben, anstehende Aktivitäten und Hinweise deines Depa
 - Die Seitenleiste führt zu Aktivitäten, Material, Buchhaltung und allen weiteren Bereichen.
 - Welche Kacheln du siehst, hängt von deiner Rolle im Department ab.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Dashboard» mit Demo-Daten](/hilfe/department/dashboard.png)
