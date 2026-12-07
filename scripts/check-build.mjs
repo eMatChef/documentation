@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = process.argv[2] || join(root, '.vitepress/dist')
 const errors = []
 
-for (const f of ['index.html', 'robots.txt', 'llms.txt', 'de/index.html', '404.html']) {
+for (const f of ['index.html', 'robots.txt', 'llms.txt', 'de/index.html', 'en/index.html', 'fr/index.html', 'it/index.html', '404.html']) {
   if (!existsSync(join(dist, f))) errors.push(`fehlt: ${f}`)
 }
 
@@ -59,10 +59,25 @@ for (const f of files.filter((p) => p.endsWith('.html'))) {
   }
 }
 
+// Jede lokalisierte Seite muss in .vitepress/lang-paths.mjs zugeordnet sein.
+const { LANGS, PAGE_GROUPS } = await import('../.vitepress/lang-paths.mjs')
+for (const g of PAGE_GROUPS) {
+  for (const l of LANGS) if (!g[l] || !existsSync(join(root, l, `${g[l]}.md`))) errors.push(`lang-paths: ${l}/${g[l]}.md fehlt`)
+}
+// Deutsch darf Seiten ohne Übersetzung haben (z. B. Grossanlass, Department); die anderen Sprachen nicht.
+for (const l of LANGS.filter((x) => x !== 'de')) {
+  const mapped = new Set(PAGE_GROUPS.map((g) => g[l]))
+  const walkMd = (d, rel = '') => readdirSync(d).flatMap((n) => {
+    const p = join(d, n)
+    return statSync(p).isDirectory() ? walkMd(p, `${rel}${n}/`) : n.endsWith('.md') ? [`${rel}${n.slice(0, -3)}`] : []
+  })
+  for (const page of walkMd(join(root, l))) if (page !== 'index' && !mapped.has(page)) errors.push(`lang-paths: ${l}/${page}.md ist keiner Gruppe zugeordnet`)
+}
+
 // Testumgebung bleibt aus der Sitemap.
 const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : ''
 if (!sitemap) errors.push('sitemap.xml fehlt')
-if (/\/entwicklung\//.test(sitemap)) errors.push('Entwicklungsseiten in sitemap.xml')
+if (/\/(entwicklung|development|developpement|sviluppo)\//.test(sitemap)) errors.push('Entwicklungsseiten in sitemap.xml')
 
 if (errors.length) {
   console.error('Integritätsprüfung fehlgeschlagen:\n- ' + errors.join('\n- '))

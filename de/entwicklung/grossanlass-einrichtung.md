@@ -9,7 +9,7 @@ head:
 
 # Grossanlass: Ersteinrichtung
 
-Ein neu angelegter Grossanlass ist **nicht freigegeben**. Zuerst richten MW, Co-MW und OK-Leitung ihn ein, dann geben MW oder OK-Leitung ihn frei. Erst danach steht er allen Rollen offen. Bestehende Grossanlässe sind bei der Einführung als freigegeben übernommen worden und werden nicht gesperrt.
+Ein neu angelegter Grossanlass ist **nicht freigegeben**. Zuerst richten MW, Co-MW und OK-Leitung ihn ein, dann gibt MW oder OK-Leitung ihn frei. Erst danach steht er allen Rollen offen. Bestehende Grossanlässe sind bei der Einführung als freigegeben übernommen worden und werden nicht gesperrt.
 
 ::: danger TESTUMGEBUNG
 Die Beispiele gelten für Development und Staging mit Testdaten. Keine echten Personen- oder Vereinsdaten verwenden.
@@ -21,9 +21,9 @@ Der **GA-Typ** (Lager oder Event), die **teilnehmenden Departments** und die **M
 
 ## Pflichtbereiche
 
-1. **Stammdaten:** Name, Ort, GA-Typ (Lager oder Event) und ein gültiger Zeitraum.
-2. **Ressorts und Verantwortlichkeiten:** mindestens ein Ressort, jedes mit einer Leitung.
-3. **Mitglieder und OK-Zuordnung:** mindestens ein Materialchef (MW) und eine OK-Leitung (Rolle Departmentchef).
+1. **Stammdaten:** Name, Ort, GA-Typ (Lager oder Event) und ein gültiger Zeitraum; das Ende ist Pflicht.
+2. **Ressorts und Verantwortlichkeiten:** mindestens ein Ressort oder Bereich mit einer Leitung (Gruppen aller Ebenen zählen).
+3. **Mitglieder:** mindestens ein Materialchef (`ga-mw`) **oder** eine OK-Leitung (`ga-dc`).
 
 ## Wer darf was
 
@@ -33,7 +33,7 @@ Der **GA-Typ** (Lager oder Event), die **teilnehmenden Departments** und die **M
 | Co-MW | ja | nein | wie MW, ohne Freigabe |
 | Bereichsleitung, Logistik, Kommunikation, Sponsoring, Helfer | nein | nein | kein Zugang zu Grossanlass-Funktionen |
 
-Globale Administratoren im Verwaltungsbereich des Departments behalten ihre bisherigen Rechte.
+Administratoren, die das Department verwalten dürfen, können ebenfalls einrichten und freigeben. Quelle im Code: `GrossanlassSetupService` und `GrossanlassAccessRoles`.
 
 ## Serverseitige Sperre
 
