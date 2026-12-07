@@ -64,7 +64,8 @@ const { LANGS, PAGE_GROUPS } = await import('../.vitepress/lang-paths.mjs')
 for (const g of PAGE_GROUPS) {
   for (const l of LANGS) if (!g[l] || !existsSync(join(root, l, `${g[l]}.md`))) errors.push(`lang-paths: ${l}/${g[l]}.md fehlt`)
 }
-for (const l of LANGS) {
+// Deutsch darf Seiten ohne Übersetzung haben (z. B. Grossanlass, Department); die anderen Sprachen nicht.
+for (const l of LANGS.filter((x) => x !== 'de')) {
   const mapped = new Set(PAGE_GROUPS.map((g) => g[l]))
   const walkMd = (d, rel = '') => readdirSync(d).flatMap((n) => {
     const p = join(d, n)

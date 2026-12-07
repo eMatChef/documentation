@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 // Sprachumschalter: eigene useLangs-Implementierung (lokalisierte Slugs), siehe .vitepress/theme-overrides/langs.ts
+// Seitenhilfe: von der App erzeugt (eMatChef: scripts/gen-help-docs.mjs), nicht von Hand ändern.
+const helpSidebar = JSON.parse(readFileSync(new URL('./help-sidebar.json', import.meta.url), 'utf8'))
 const langsOverride = fileURLToPath(new URL('./theme-overrides/langs.ts', import.meta.url))
 
 export default defineConfig({
@@ -46,7 +49,9 @@ export default defineConfig({
                 text: 'Entwicklung',
                 items: [
                   { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+                  { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' },
                   { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+                  { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' },
                 ],
               },
             ],
@@ -60,6 +65,7 @@ export default defineConfig({
             items: [
               { text: 'Was ist eMatChef?', link: '/de/' },
               { text: 'Touren und Hilfe', link: '/de/hilfe/tours-und-hilfe' },
+              { text: 'So funktioniert die Hilfe', link: '/de/hilfe/so-funktioniert-die-hilfe' },
             ],
           },
           {
@@ -69,11 +75,18 @@ export default defineConfig({
               { text: 'Externe Ausleihe', link: '/de/hilfe/externe-ausleihe' },
             ],
           },
+          ...helpSidebar,
           {
             text: 'Entwicklung',
             items: [
               { text: 'Testumgebung', link: '/de/entwicklung/testumgebung' },
+              { text: 'Demo-Seed', link: '/de/entwicklung/demo-seed' },
               { text: 'MiData-Login', link: '/de/entwicklung/midata-login' },
+              { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' },
+              { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' },
+              { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' },
+              { text: 'Grossanlass: Abschluss und Berichte', link: '/de/entwicklung/grossanlass-abschluss-berichte' },
+              { text: 'eMatHelp erweitern', link: '/de/entwicklung/ematchelp-erweitern' },
             ],
           },
         ],

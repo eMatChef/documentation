@@ -15,7 +15,7 @@ Technische Details gehören nicht hierher, sondern ins Hauptrepo. Hier wird nur 
 ## Struktur
 
 ```text
-de/ en/ fr/ it/     Sprachen. Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein.
+de/ en/ fr/ it/     Sprachen. Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein (Grossanlass und Department vorerst nur Deutsch).
 .vitepress/         Konfiguration (Navigation/Sidebar je Sprache) und Daten-Loader
 public/             robots.txt, llms.txt, index.html
 scripts/            Demo-Daten-Import, Integritätsprüfung
