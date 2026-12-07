@@ -85,6 +85,7 @@ export default defineConfig({
               { text: 'Grossanlass: Ersteinrichtung', link: '/de/entwicklung/grossanlass-einrichtung' },
               { text: 'Grossanlass: Beschaffung', link: '/de/entwicklung/grossanlass-beschaffung' },
               { text: 'Grossanlass: Materialverfügbarkeit', link: '/de/entwicklung/grossanlass-materialfluss' },
+              { text: 'Grossanlass: Abschluss und Berichte', link: '/de/entwicklung/grossanlass-abschluss-berichte' },
               { text: 'eMatHelp erweitern', link: '/de/entwicklung/ematchelp-erweitern' },
             ],
           },
