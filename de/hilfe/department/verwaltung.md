@@ -13,4 +13,4 @@ Organisationen, Departments, Berechtigungen, Adressen, Druckkatalog und Systemjo
 - Berechtigungen legen fest, wer was im Department tun darf.
 - Support-Anfragen und Systemjobs zeigen offene Anliegen und laufende Hintergrundarbeiten.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Verwaltung» mit Demo-Daten](/hilfe/department/verwaltung.png)

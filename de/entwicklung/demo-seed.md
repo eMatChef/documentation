@@ -19,7 +19,7 @@ Demo-Seeds sind ausschliesslich für Testumgebungen. In **Production** sind alle
 
 | Schlüssel (`--scenario`) | Inhalt |
 |---|---|
-| `materialverwaltung` | Demo-Materialverwaltung mit Organisationsstruktur und Rollen |
+| `materialverwaltung` | Demo-Materialverwaltung mit Organisationsstruktur, Rollen, Inventar, Beispiel-Aktivitäten, einem gemeinsamen Lager mit «Demo Abteilung Süd» und einer Gruppen-Aktivität (Wölfe) |
 | `grossanlass-event` | Grossanlass als Event |
 | `grossanlass-camp` | Grossanlass als Camp |
 | `grossanlass-setup` | Grossanlass mit offener Ersteinrichtung (nicht freigegeben, ohne Material- und Prozessdaten) |
@@ -135,7 +135,7 @@ docker compose exec backend php bin/console app:demo:adopt --scenario=grossanlas
 docker compose exec backend php bin/console app:demo:reset --scenario=materialverwaltung --confirm=materialverwaltung
 ```
 
-Stand heute: Kein Szenario unterstützt den Reset (`app:demo:status` zeigt «Reset: nein»); der Befehl antwortet dann mit «Reset … ist noch nicht verfügbar» und löscht nichts. Ein Reset behält die Department-ID und läuft unter Lock und Transaktion.
+Ob ein Szenario den Reset kennt, zeigt `app:demo:status` («Reset: ja/nein»); sonst antwortet der Befehl mit «Reset … ist noch nicht verfügbar» und löscht nichts. Bei `materialverwaltung` setzt der Reset nur die Zeitleiste zurück (siehe unten). Ein Reset behält die Department-ID und läuft unter Lock und Transaktion.
 
 ### `app:demo:legacy-rename` — nur lokal
 
@@ -156,6 +156,18 @@ docker compose exec backend php bin/console app:demo:legacy-rename --execute --c
 ```
 
 Passt der Code nicht mehr zum aktuellen Plan (die Daten haben sich geändert), bricht der Befehl ab; dann erneut den Probelauf starten.
+
+## Zeitreise in der Materialverwaltung
+
+Nur lokal und auf Develop. Springt man mit der Uhr im Header vorwärts, gibt die Demo das Material aus und nimmt es wieder zurück:
+
+| Uhr auf | Ergebnis |
+|---|---|
+| ab 14.05.2027 14:00 | «Pfingstlager mit Abteilung Süd» am Anlass: eigenes Material und das von Abteilung Süd ist draussen |
+| ab 17.05.2027 18:00 | Pfingstlager zurückgegeben (Einlagern und Abschliessen macht man selbst) |
+| ab 22.05.2027 08:30 / 17:30 | «Wölfe: Waldtag» ausgegeben / zurück |
+
+Rückwärts springen fragt nach und setzt nur diese zwei Aktivitäten auf «genehmigt» zurück; was man daran von Hand gemacht hat, geht verloren. Auf Staging springt nur die Uhr, das Material bleibt im Lager.
 
 ## Verhalten beim Synchronisieren
 

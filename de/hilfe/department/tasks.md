@@ -13,4 +13,4 @@ Alle Aufgaben des Departments: allgemeine, Inventur und Druck.
 - Inventur-Aufgaben führen dich durch das Zählen des Bestands.
 - Druck-Aufgaben sammeln Etiketten, die noch gedruckt werden müssen.
 
-> Screenshot folgt (entsteht am Schluss mit den Demo-Daten).
+![Seite «Aufgaben» mit Demo-Daten](/hilfe/department/tasks.png)
