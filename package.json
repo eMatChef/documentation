@@ -5,7 +5,8 @@
   "scripts": {
     "demo:fetch": "node scripts/fetch-demo-accounts.mjs",
     "dev": "npm run demo:fetch && vitepress dev",
-    "build": "npm run demo:fetch && vitepress build",
+    "help:fetch": "bash scripts/fetch-help.sh",
+    "build": "npm run demo:fetch && npm run help:fetch && vitepress build",
     "build:nofetch": "vitepress build",
     "preview": "vitepress preview",
     "check": "node scripts/check-build.mjs"
