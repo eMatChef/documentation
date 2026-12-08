@@ -12,9 +12,9 @@ on:
   # Hauptrepo kann nach Änderung von demo-accounts.json auslösen: event_type "demo-accounts-changed".
   repository_dispatch:
     types: [demo-accounts-changed]
-  # Sicherheitsnetz gegen veraltete Demo-Daten, falls kein Dispatch ankommt.
+  # Alle 3 Stunden: in der App bearbeitete Hilfetexte (über develop) und Demo-Daten erscheinen ohne Commit hier.
   schedule:
-    - cron: "17 4 * * 1"
+    - cron: "17 */3 * * *"
 
 permissions:
   contents: read
