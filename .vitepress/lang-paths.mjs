@@ -3,10 +3,10 @@
 export const LANGS = ['de', 'en', 'fr', 'it']
 
 export const FOLDERS = {
-  de: ['hilfe', 'entwicklung'],
-  en: ['help', 'development'],
-  fr: ['aide', 'developpement'],
-  it: ['aiuto', 'sviluppo'],
+  de: ['hilfe', 'entwicklung', 'projekt'],
+  en: ['help', 'development', 'project'],
+  fr: ['aide', 'developpement', 'projet'],
+  it: ['aiuto', 'sviluppo', 'progetto'],
 }
 
 /**

@@ -8,27 +8,31 @@
 - Touren und Hilfe: https://docs.ematchef.ch/de/hilfe/tours-und-hilfe
 - Aktivität anlegen: https://docs.ematchef.ch/de/hilfe/aktivitaet-anlegen
 - Externe Ausleihe: https://docs.ematchef.ch/de/hilfe/externe-ausleihe
+- Betrieb und Kosten: https://docs.ematchef.ch/de/projekt/betrieb-und-kosten
 
 ## English
 
 - Home: https://docs.ematchef.ch/en/
-- Tours and help: https://docs.ematchef.ch/en/help/tours-and-help
-- Create an activity: https://docs.ematchef.ch/en/help/create-activity
-- External loan: https://docs.ematchef.ch/en/help/external-loan
+- Tours and help: https://docs.ematchef.ch/en/help/tours-und-hilfe
+- Create an activity: https://docs.ematchef.ch/en/help/aktivitaet-anlegen
+- External loan: https://docs.ematchef.ch/en/help/externe-ausleihe
+- Operation and costs: https://docs.ematchef.ch/en/project/betrieb-und-kosten
 
 ## Français
 
 - Accueil: https://docs.ematchef.ch/fr/
-- Visites et aide: https://docs.ematchef.ch/fr/aide/visites-et-aide
-- Créer une activité: https://docs.ematchef.ch/fr/aide/creer-une-activite
-- Prêt externe: https://docs.ematchef.ch/fr/aide/pret-externe
+- Visites et aide: https://docs.ematchef.ch/fr/aide/tours-und-hilfe
+- Créer une activité: https://docs.ematchef.ch/fr/aide/aktivitaet-anlegen
+- Prêt externe: https://docs.ematchef.ch/fr/aide/externe-ausleihe
+- Exploitation et coûts: https://docs.ematchef.ch/fr/projet/betrieb-und-kosten
 
 ## Italiano
 
 - Inizio: https://docs.ematchef.ch/it/
-- Tour e guida: https://docs.ematchef.ch/it/aiuto/tour-e-guida
-- Creare un’attività: https://docs.ematchef.ch/it/aiuto/crea-attivita
-- Prestito esterno: https://docs.ematchef.ch/it/aiuto/prestito-esterno
+- Tour e guida: https://docs.ematchef.ch/it/aiuto/tours-und-hilfe
+- Creare un’attività: https://docs.ematchef.ch/it/aiuto/aktivitaet-anlegen
+- Prestito esterno: https://docs.ematchef.ch/it/aiuto/externe-ausleihe
+- Gestione e costi: https://docs.ematchef.ch/it/progetto/betrieb-und-kosten
 
 ## Weitere öffentliche Seiten
 
