@@ -87,7 +87,7 @@ Copyright © Matthias Ruffieux und die eMatChef-Mitwirkenden.
   Du darfst sie teilen und bearbeiten, auch kommerziell, mit Namensnennung «eMatChef-Dokumentation, docs.ematchef.ch»
   und unter derselben Lizenz.
 - **Code** (`.vitepress/`, `scripts/`): [AGPL-3.0-or-later](LICENSE-CODE), wie die App.
-- **Name und Logo «eMatChef»** sowie Marken Dritter in Screenshots sind von beiden Lizenzen ausgenommen,
+- **Name und Logo «eMatChef»** (Verein eMatChef) sowie Marken Dritter in Screenshots sind von beiden Lizenzen ausgenommen,
   siehe [TRADEMARK.md](https://github.com/eMatChef/eMatChef1/blob/develop/TRADEMARK.md).
 
 Die Dokumentation ist bewusst offen: kein Kopierschutz, keine Verschleierung. `robots.txt` erlaubt Suche und

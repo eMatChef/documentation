@@ -9,6 +9,7 @@ head:
 
 # Grossanlass: Abschluss, PDF-Berichte und Shop-Fenster
 
+::::::: v-pre
 ::: danger TESTUMGEBUNG
 Die Beispiele gelten für Entwicklung und Staging mit Testdaten.
 :::
@@ -17,11 +18,13 @@ Die Beispiele gelten für Entwicklung und Staging mit Testdaten.
 
 Alle Berichte entstehen über den zentralen PDF-Dienst der App. API unter `/api/departments/{id}/grossanlass/closure`.
 
-| Bericht | Endpunkt | Wer |
-|---|---|---|
-| Abschluss oder Zwischenstand, kurz oder vollständig | `GET /report/short` bzw. `/report/full` | `ga-mw`, `ga-dc`, Rollenchef von `ga-lw` (Bericht enthält Kosten) |
-| Einzelner Auftrag | `GET /api/departments/{id}/grossanlass/groups/{groupId}/pdf` | wer das Auftragsbriefing sehen darf |
-| Abgelegte Versionen | `GET /reports` (optional `?group_id=`), Datei `GET /reports/{id}/file` | wie oben |
+
+| Bericht                                             | Endpunkt                                                               | Wer                                                               |
+| --------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Abschluss oder Zwischenstand, kurz oder vollständig | `GET /report/short` bzw. `/report/full`                                | `ga-mw`, `ga-dc`, Rollenchef von `ga-lw` (Bericht enthält Kosten) |
+| Einzelner Auftrag                                   | `GET /api/departments/{id}/grossanlass/groups/{groupId}/pdf`           | wer das Auftragsbriefing sehen darf                               |
+| Abgelegte Versionen                                 | `GET /reports` (optional `?group_id=`), Datei `GET /reports/{id}/file` | wie oben                                                          |
+
 
 - **Zwischenstand oder Abschluss:** Ohne Angabe gilt ein Bericht als Zwischenstand, bis der Anlass archiviert ist. `?interim=0|1` überschreibt das.
 - **Wasserzeichen:** Zwischenstände tragen diagonal «Zwischenstand» auf jeder Seite. Der Export kann es mit `?watermark=0` weglassen.
@@ -37,3 +40,8 @@ Ein Angebot endet nie später als das Shop-Fenster des Anlasses. Wird das Fenste
 ## Weiterführend
 
 Ersteinrichtung: [Grossanlass: Ersteinrichtung](/de/entwicklung/grossanlass-einrichtung). Fachliche Grundlage im App-Repo: `knowledge/04_grossanlass/10` (Weiterverkauf) und `13` (Abschluss).
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-grossanlassAbschlussBerichte) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

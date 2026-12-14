@@ -9,6 +9,7 @@ head:
 
 # Grossanlass: Beschaffung übernehmen und bündeln
 
+::::::: v-pre
 Im Bedarf-Pool (Beschaffung → Bedarf) ordnet die Materialverwaltung Materialwünsche einer Beschaffungsposition zu. Ein Wunsch bleibt dabei immer ein eigener Datensatz: Name, Beschreibung, Menge, Einheit, Ressort, Runde und Zeitraum werden nie überschrieben. Die Position hat einen eigenen Namen und führt alle zugeordneten Originalwünsche auf.
 
 ::: danger TESTUMGEBUNG
@@ -49,3 +50,8 @@ Unterschiedliche Masse gelten nicht als derselbe Artikel. Kategorie und Einheit 
 ## Neue Position
 
 Aus einem einzelnen Wunsch wird der Originalname als Positionsname vorgeschlagen. Bei mehreren Wünschen musst du den Positionsnamen bewusst bestätigen oder anpassen.
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-grossanlassBeschaffung) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

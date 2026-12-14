@@ -1,10 +1,11 @@
 ---
-title: Betrieb und Kosten
-description: Wie eMatChef betrieben wird, was es kostet und was Self-Hosting bedeutet.
+title: "Betrieb und Kosten"
+description: "Wie eMatChef betrieben wird, was es kostet und was Self-Hosting bedeutet."
 ---
 
 # Betrieb und Kosten
 
+::::::: v-pre
 eMatChef besteht aus zwei Dingen, die wir bewusst trennen:
 
 | | Was | Bedingungen |
@@ -60,3 +61,8 @@ veränderten Version anbieten (AGPL Abschnitt 13).
 
 eMatChef lebt von der Community. Fehler melden, Ideen einbringen, übersetzen oder programmieren:
 [GitHub](https://github.com/eMatChef/eMatChef1) · [Übersetzen](https://translate.ematchef.ch) · [Discord](https://discord.gg/cwfxNEDq)
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/project-betriebUndKosten) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

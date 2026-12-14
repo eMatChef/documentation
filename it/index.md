@@ -1,32 +1,40 @@
 ---
-title: Guida eMatChef
-description: Guida pubblica all’app di materiale eMatChef.
+title: "Guida eMatChef"
+description: "Guida pubblica all’app di materiale eMatChef."
 ---
 
 # Guida eMatChef
 
+::::::: v-pre
 eMatChef è il posto condiviso per **materiale, magazzino, prestiti e attività** — per associazioni, sezioni e noleggi. Funziona nel browser.
 
 Questo sito è la **guida prodotto pubblica**. Non contiene dati di organizzazione o utenti.
 
-eMatChef è **software libero** e un progetto della community. Per le associazioni senza scopo di lucro la piattaforma comune è di regola gratuita. Gestione e costi: [Gestione e costi](/it/progetto/gestione-e-costi).
+eMatChef è **software libero** e un progetto della community. Per le associazioni senza scopo di lucro la piattaforma comune è di regola gratuita. Gestione e costi: [Gestione e costi](/it/progetto/betrieb-und-kosten).
 
 ## Guida e tour
 
-| | Dove | A che serve |
-|---|---|---|
-| **Guida** | queste pagine | leggere, condividere, assistenti con uno screenshot |
-| **Tour** | nell’app, Guida → Tour | passo dopo passo nell’interfaccia vera |
+
+|           | Dove                   | A che serve                                         |
+| --------- | ---------------------- | --------------------------------------------------- |
+| **Guida** | queste pagine          | leggere, condividere, assistenti con uno screenshot |
+| **Tour**  | nell’app, Guida → Tour | passo dopo passo nell’interfaccia vera              |
+
 
 Il pulsante **Guida** nell’app aprirà più avanti la pagina corrispondente qui. I tour guidati restano nell’app.
 
 ## Istruzioni
 
-- [Creare un’attività](/it/aiuto/crea-attivita)
-- [Prestito esterno](/it/aiuto/prestito-esterno)
-- [Tour e guida](/it/aiuto/tour-e-guida)
+- [Creare un’attività](/it/aiuto/aktivitaet-anlegen)
+- [Prestito esterno](/it/aiuto/externe-ausleihe)
+- [Tour e guida](/it/aiuto/tours-und-hilfe)
 
 ## Altro
 
 - [Apri l’app](https://app.ematchef.ch)
 - [Sito web](https://ematchef.ch)
+:::::::
+
+---
+
+[Modifica questa pagina](https://app.ematchef.ch/hilfe-bearbeiten/seiten/start-index) (Accesso con l’account eMatChef e il diritto «Modificare la guida»)

@@ -1,23 +1,30 @@
 ---
-title: eMatHelp erweitern
-description: Wo die Hilfe in der App liegt und wie Entwickler Themen, Fragen und Hinweise ergänzen.
+title: "eMatHelp erweitern"
+description: "Wo die Hilfe in der App liegt und wie Entwickler Themen, Fragen und Hinweise ergänzen."
+head:
+  - - meta
+    - name: robots
+      content: noindex, nofollow
 ---
 
 # eMatHelp erweitern
 
+::::::: v-pre
 eMatHelp ist das integrierte Hilfesystem von eMatChef. Es gehört zum normalen Quellcode und braucht für die Texte keine eigene Datenbank.
 
 ## Wo liegt was
 
-| Teil | Ort im Hauptprojekt |
-| --- | --- |
-| Hilfe-Button | `frontend/src/components/layout/AppLayout.vue`, `frontend/src/composables/useHelpShortcut.ts` |
-| Seite → Hilfethema | `frontend/src/config/gaHelp.ts` |
-| Hilfe-Fenster (Grossanlass) | `frontend/src/components/grossanlass/GrossanlassHelpModal.vue` |
-| Info-Symbol an Feldern | `frontend/src/components/grossanlass/GrossanlassHelpHint.vue` |
+
+| Teil                           | Ort im Hauptprojekt                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Hilfe-Button                   | `frontend/src/components/layout/AppLayout.vue`, `frontend/src/composables/useHelpShortcut.ts`     |
+| Seite → Hilfethema             | `frontend/src/config/gaHelp.ts`                                                                   |
+| Hilfe-Fenster (Grossanlass)    | `frontend/src/components/grossanlass/GrossanlassHelpModal.vue`                                    |
+| Info-Symbol an Feldern         | `frontend/src/components/grossanlass/GrossanlassHelpHint.vue`                                     |
 | Ausführliche Grossanlass-Hilfe | `frontend/src/views/grossanlass/GrossanlassHilfeView.vue`, Route `/:departmentId/help/ga/:topic?` |
-| Department-Hilfe | `frontend/src/views/HelpView.vue`, `frontend/src/views/help/HelpDokumentationView.vue` |
-| Texte | `frontend/src/locales/*.json`, unter `grossanlass.help.*` |
+| Department-Hilfe               | `frontend/src/views/HelpView.vue`, `frontend/src/views/help/HelpDokumentationView.vue`            |
+| Texte                          | `frontend/src/locales/*.json`, unter `grossanlass.help.*`                                         |
+
 
 ## Neues Hilfethema für eine Grossanlass-Seite
 
@@ -42,3 +49,8 @@ Alle Texte laufen über das bestehende i18n-System. Organisationsspezifische Var
 Die Hilfe wird bei jeder Änderung an einer Funktion oder Seite im selben Arbeitsschritt mitaktualisiert: Thema, Fragen, Hinweise und die Seiten auf docs.ematchef.ch.
 
 Interaktive Touren und das Onboarding sind eigene Funktionen und nicht Teil von eMatHelp.
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-ematchelpErweitern) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

@@ -1,6 +1,6 @@
 ---
-title: Demo-Seed
-description: Demo-Szenarien für Entwicklung und Test mit den Befehlen app:demo:sync, verify, status, adopt, reset und legacy-rename.
+title: "Demo-Seed"
+description: "Demo-Szenarien für Entwicklung und Test mit den Befehlen app:demo:sync, verify, status, adopt, reset und legacy-rename."
 head:
   - - meta
     - name: robots
@@ -9,6 +9,7 @@ head:
 
 # Demo-Seed
 
+::::::: v-pre
 Die Demo-Szenarien füllen Development, Staging und den lokalen Rechner mit nachvollziehbaren Testdaten (Departments, Mitglieder, Verwaltungsbereiche, Material, Aktivitäten). Sie werden mit Symfony-Console-Befehlen `app:demo:*` gesteuert. Konten und Passwort stehen auf der Seite [Testumgebung](/de/entwicklung/testumgebung).
 
 ::: danger TESTDATEN
@@ -17,12 +18,14 @@ Demo-Seeds sind ausschliesslich für Testumgebungen. In **Production** sind alle
 
 ## Szenarien
 
-| Schlüssel (`--scenario`) | Inhalt |
-|---|---|
-| `materialverwaltung` | Demo-Materialverwaltung mit Organisationsstruktur, Rollen, Inventar, Beispiel-Aktivitäten, einem gemeinsamen Lager mit «Demo Abteilung Süd» und einer Gruppen-Aktivität (Wölfe) |
-| `grossanlass-event` | Grossanlass als Event |
-| `grossanlass-camp` | Grossanlass als Camp |
-| `grossanlass-setup` | Grossanlass mit offener Ersteinrichtung (nicht freigegeben, ohne Material- und Prozessdaten) |
+
+| Schlüssel (`--scenario`) | Inhalt                                                                                                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `materialverwaltung`     | Demo-Materialverwaltung mit Organisationsstruktur, Rollen, Inventar, Beispiel-Aktivitäten, einem gemeinsamen Lager mit «Demo Abteilung Süd» und einer Gruppen-Aktivität (Wölfe) |
+| `grossanlass-event`      | Grossanlass als Event                                                                                                                                                           |
+| `grossanlass-camp`       | Grossanlass als Camp                                                                                                                                                            |
+| `grossanlass-setup`      | Grossanlass mit offener Ersteinrichtung (nicht freigegeben, ohne Material- und Prozessdaten)                                                                                    |
+
 
 Weitere Schlüssel gibt es nicht; ein unbekannter Schlüssel wird mit der Liste der bekannten abgewiesen.
 
@@ -42,24 +45,28 @@ docker compose exec backend php bin/console help app:demo:sync
 
 ## Übersicht
 
-| Befehl | Wirkung | Schreibt? | Umgebung |
-|---|---|---|---|
-| `app:demo:status` | Szenarien, Department, Demo-Zeit, Ledger-Einträge, Reset-Fähigkeit | nein | local, develop, staging |
-| `app:demo:verify` | Prüft Identität, Ownership und Invarianten | nein | local, develop, staging |
-| `app:demo:sync` | Ergänzt Szenarien additiv und idempotent | ja (nur hinzufügen) | local, develop, staging |
-| `app:demo:adopt` | Ordnet ein bestehendes Demo-Department ausdrücklich einem Szenario zu | ja (Zuordnung) | local, develop, staging |
-| `app:demo:reset` | Setzt ein Szenario zurück (**destruktiv**) | ja (löscht) | nur local; develop mit Freigabe |
-| `app:demo:legacy-rename` | Kennzeichnet alte Demo-Strukturen mit «old-» | ja (nur Namen) | **nur local** |
+
+| Befehl                   | Wirkung                                                               | Schreibt?           | Umgebung                        |
+| ------------------------ | --------------------------------------------------------------------- | ------------------- | ------------------------------- |
+| `app:demo:status`        | Szenarien, Department, Demo-Zeit, Ledger-Einträge, Reset-Fähigkeit    | nein                | local, develop, staging         |
+| `app:demo:verify`        | Prüft Identität, Ownership und Invarianten                            | nein                | local, develop, staging         |
+| `app:demo:sync`          | Ergänzt Szenarien additiv und idempotent                              | ja (nur hinzufügen) | local, develop, staging         |
+| `app:demo:adopt`         | Ordnet ein bestehendes Demo-Department ausdrücklich einem Szenario zu | ja (Zuordnung)      | local, develop, staging         |
+| `app:demo:reset`         | Setzt ein Szenario zurück (**destruktiv**)                            | ja (löscht)         | nur local; develop mit Freigabe |
+| `app:demo:legacy-rename` | Kennzeichnet alte Demo-Strukturen mit «old-»                          | ja (nur Namen)      | **nur local**                   |
+
 
 ### `app:demo:sync`
 
 Ergänzt ein oder alle Szenarien. Es wird nie gelöscht, und Zustände oder die Demo-Uhr werden nicht überschrieben.
 
-| Option | Bedeutung |
-|---|---|
-| `--scenario=<key>` | Genau ein Szenario |
-| `--all` | Alle Szenarien |
-| `--dry-run` | Berechnet, was angelegt würde, und schreibt nichts |
+
+| Option             | Bedeutung                                          |
+| ------------------ | -------------------------------------------------- |
+| `--scenario=<key>` | Genau ein Szenario                                 |
+| `--all`            | Alle Szenarien                                     |
+| `--dry-run`        | Berechnet, was angelegt würde, und schreibt nichts |
+
 
 Genau eines von `--scenario` oder `--all` ist nötig.
 
@@ -80,10 +87,12 @@ Die Ausgabe nennt je Szenario, wie viele Elemente neu angelegt wurden und wie vi
 
 Nur lesend. Prüft, ob das Szenario-Department einen Szenario-Schlüssel und `demo_mode` trägt und die Invarianten gelten.
 
-| Option | Bedeutung |
-|---|---|
+
+| Option             | Bedeutung          |
+| ------------------ | ------------------ |
 | `--scenario=<key>` | Genau ein Szenario |
-| `--all` | Alle Szenarien |
+| `--all`            | Alle Szenarien     |
+
 
 ```bash
 docker compose exec backend php bin/console app:demo:verify --all
@@ -111,10 +120,12 @@ docker compose exec backend php bin/console app:demo:status
 
 Ordnet ein **bestehendes** Department einem Szenario zu, damit `sync` und `verify` es kennen. Die Zuordnung erfolgt nur über die ID, nie über den Namen; das Department muss `demo_mode` tragen, ein echtes Department wird abgewiesen.
 
-| Option | Bedeutung |
-|---|---|
-| `--scenario=<key>` | Das Szenario (Pflicht) |
+
+| Option              | Bedeutung                    |
+| ------------------- | ---------------------------- |
+| `--scenario=<key>`  | Das Szenario (Pflicht)       |
 | `--department=<id>` | ID des Departments (Pflicht) |
+
 
 ```bash
 docker compose exec backend php bin/console app:demo:adopt --scenario=grossanlass-camp --department=<department-id>
@@ -126,10 +137,12 @@ docker compose exec backend php bin/console app:demo:adopt --scenario=grossanlas
 `reset` ist ein löschender Befehl. Nur auf einer Umgebung ausführen, deren Daten wegwerfbar sind, und nie auf Staging oder Production (dort immer gesperrt).
 :::
 
-| Option | Bedeutung |
-|---|---|
-| `--scenario=<key>` | Das Szenario (Pflicht) |
-| `--confirm=<key>` | Muss dem Szenario-Schlüssel entsprechen, sonst bricht der Befehl ab |
+
+| Option             | Bedeutung                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| `--scenario=<key>` | Das Szenario (Pflicht)                                              |
+| `--confirm=<key>`  | Muss dem Szenario-Schlüssel entsprechen, sonst bricht der Befehl ab |
+
 
 ```bash
 docker compose exec backend php bin/console app:demo:reset --scenario=materialverwaltung --confirm=materialverwaltung
@@ -141,11 +154,13 @@ Ob ein Szenario den Reset kennt, zeigt `app:demo:status` («Reset: ja/nein»); s
 
 Kennzeichnet frühere Demo-Departments und -Gruppen mit dem Präfix `old-`, damit sie nicht mit den neuen Szenarien verwechselt werden. Geändert werden nur Anzeigenamen; IDs, Benutzer, Mitgliedschaften und Daten bleiben, es wird nichts gelöscht. Der Befehl ist nur lokal erlaubt (auch als Probelauf).
 
-| Option | Bedeutung |
-|---|---|
-| *(keine)* | Probelauf: zeigt den Plan und den Bestätigungscode, schreibt nichts |
-| `--execute` | Führt die Umbenennung wirklich aus |
-| `--confirm=<code>` | Bestätigungscode aus dem Probelauf, nötig mit `--execute` |
+
+| Option             | Bedeutung                                                           |
+| ------------------ | ------------------------------------------------------------------- |
+| *(keine)*          | Probelauf: zeigt den Plan und den Bestätigungscode, schreibt nichts |
+| `--execute`        | Führt die Umbenennung wirklich aus                                  |
+| `--confirm=<code>` | Bestätigungscode aus dem Probelauf, nötig mit `--execute`           |
+
 
 ```bash
 # 1. Probelauf (Standard): Plan und Code anzeigen
@@ -161,11 +176,13 @@ Passt der Code nicht mehr zum aktuellen Plan (die Daten haben sich geändert), b
 
 Nur lokal und auf Develop. Springt man mit der Uhr im Header vorwärts, gibt die Demo das Material aus und nimmt es wieder zurück:
 
-| Uhr auf | Ergebnis |
-|---|---|
-| ab 14.05.2027 14:00 | «Pfingstlager mit Abteilung Süd» am Anlass: eigenes Material und das von Abteilung Süd ist draussen |
-| ab 17.05.2027 18:00 | Pfingstlager zurückgegeben (Einlagern und Abschliessen macht man selbst) |
-| ab 22.05.2027 08:30 / 17:30 | «Wölfe: Waldtag» ausgegeben / zurück |
+
+| Uhr auf                     | Ergebnis                                                                                            |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| ab 14.05.2027 14:00         | «Pfingstlager mit Abteilung Süd» am Anlass: eigenes Material und das von Abteilung Süd ist draussen |
+| ab 17.05.2027 18:00         | Pfingstlager zurückgegeben (Einlagern und Abschliessen macht man selbst)                            |
+| ab 22.05.2027 08:30 / 17:30 | «Wölfe: Waldtag» ausgegeben / zurück                                                                |
+
 
 Rückwärts springen fragt nach und setzt nur diese zwei Aktivitäten auf «genehmigt» zurück; was man daran von Hand gemacht hat, geht verloren. Auf Staging springt nur die Uhr, das Material bleibt im Lager.
 
@@ -182,12 +199,14 @@ Rückwärts springen fragt nach und setzt nur diese zwei Aktivitäten auf «gene
 
 Die Umgebung wird über `EMATCHEF_ENV_NAME` benannt: `local`, `develop`, `staging` oder `production`. Fehlt der Name auf einem Produktions-Kernel oder ist er unbekannt, brechen die Befehle ab.
 
-| Umgebung | Hinzufügend (`sync`, `verify`, `adopt`) | Löschend (`reset`) | `legacy-rename` |
-|---|---|---|---|
-| `local` (Nicht-prod-Kernel, Name leer oder `local`) | erlaubt | erlaubt | erlaubt |
-| `develop` | erlaubt | nur mit `EMATCHEF_DEMO_DESTRUCTIVE=1` | gesperrt |
-| `staging` | erlaubt | **gesperrt** | gesperrt |
-| `production` | **gesperrt** | **gesperrt** | gesperrt |
+
+| Umgebung                                            | Hinzufügend (`sync`, `verify`, `adopt`) | Löschend (`reset`)                    | `legacy-rename` |
+| --------------------------------------------------- | --------------------------------------- | ------------------------------------- | --------------- |
+| `local` (Nicht-prod-Kernel, Name leer oder `local`) | erlaubt                                 | erlaubt                               | erlaubt         |
+| `develop`                                           | erlaubt                                 | nur mit `EMATCHEF_DEMO_DESTRUCTIVE=1` | gesperrt        |
+| `staging`                                           | erlaubt                                 | **gesperrt**                          | gesperrt        |
+| `production`                                        | **gesperrt**                            | **gesperrt**                          | gesperrt        |
+
 
 Zusätzlich müssen die Dev-Tools der Umgebung aktiv sein (`EMATCHEF_DEV_TOOLS` bzw. nicht-produktiver `APP_ENV`). Die Umgebungsvariablen setzt der Betrieb; hier stehen keine Zugangsdaten.
 
@@ -199,3 +218,8 @@ docker compose exec backend php bin/console app:demo:sync --all --dry-run
 docker compose exec backend php bin/console app:demo:sync --all
 docker compose exec backend php bin/console app:demo:verify --all
 ```
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-demoSeed) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

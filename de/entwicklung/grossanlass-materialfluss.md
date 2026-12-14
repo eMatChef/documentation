@@ -9,6 +9,7 @@ head:
 
 # Grossanlass: Materialverfügbarkeit
 
+::::::: v-pre
 Im Grossanlass wird Material einer **Charge** (Bestand mit Herkunft) zugewiesen. Ein **Einsatz** reserviert eine Menge der Charge für ein Bauprojekt und einen Zeitraum. Der Server stellt sicher, dass eine Charge nie überbucht und nie mehr ausgegeben wird, als tatsächlich da ist.
 
 ::: danger TESTUMGEBUNG
@@ -68,3 +69,8 @@ Ein Gast-Department gibt Material für einen Grossanlass frei, mit Menge und Zei
 ## Weiterführend
 
 Technische Details stehen in der Entwicklerdokumentation des Hauptrepositorys (`docs/grossanlass/materialfluss.md`). Demo-Daten: [Demo-Seed](/de/entwicklung/demo-seed).
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-grossanlassMaterialfluss) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

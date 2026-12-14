@@ -1,53 +1,39 @@
 ---
-title: Testumgebung
-description: Umgebungen, Demo-Konten, Test-TOTP und Test-Mails für Entwicklung und Staging von eMatChef.
+title: "Testumgebung"
+description: "Umgebungen, Demo-Konten, Test-TOTP und Test-Mails für Entwicklung und Staging von eMatChef."
 head:
   - - meta
     - name: robots
       content: noindex, nofollow
 ---
 
-<script setup>
-import { data } from '../../.vitepress/demo-accounts.data.ts'
-const groups = {"global": "Global", "department": "Department", "grossanlass": "Grossanlass", "supplier": "Lieferant"}
-const withTotp = data.accounts.filter((a) => a.totp)
-const displayEmail = (email) => email.replace('@', ' ( a ) ')
-</script>
-
 # Testumgebung
 
+::::::: v-pre
 ::: danger TESTDATEN
 **TESTDATEN.** Diese Seite beschreibt ausschließlich Development und Staging. Die Konten und Secrets hier existieren nur dort, nie in Production. Verwende in Testumgebungen keine echten Personen- oder Vereinsdaten.
 :::
 
 ## Umgebungen
 
-| Umgebung | URL | Zweck | Mail |
-|---|---|---|---|
-| Production | [app.ematchef.ch](https://app.ematchef.ch) | Echte Daten, echter Betrieb. Keine Demo-Konten. | Amazon SES |
-| Staging | [staging.ematchef.ch](https://staging.ematchef.ch) | Release-Abnahme vor Production, eigene Datenbank. | Mailtrap (Staging-Sandbox) |
-| Development | [dev.ematchef.ch](https://dev.ematchef.ch) | Entwicklung und Tests der aktuellen `develop`-Version. | Mailtrap (Dev-Sandbox) |
-| Lokal | `docker compose up` | Eigener Rechner. | Mailtrap oder `null://null` (kein Versand) |
+
+| Umgebung    | URL                                                | Zweck                                                  | Mail                                       |
+| ----------- | -------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ |
+| Production  | [app.ematchef.ch](https://app.ematchef.ch)         | Echte Daten, echter Betrieb. Keine Demo-Konten.        | Amazon SES                                 |
+| Staging     | [staging.ematchef.ch](https://staging.ematchef.ch) | Release-Abnahme vor Production, eigene Datenbank.      | Mailtrap (Staging-Sandbox)                 |
+| Development | [dev.ematchef.ch](https://dev.ematchef.ch)         | Entwicklung und Tests der aktuellen `develop`-Version. | Mailtrap (Dev-Sandbox)                     |
+| Lokal       | `docker compose up`                                | Eigener Rechner.                                       | Mailtrap oder `null://null` (kein Versand) |
+
 
 API: `api.<umgebung>.ematchef.ch`. Development und Staging zeigen einen gelben Hinweisbalken in der App.
 
 ## Demo-Konten
 
-Alle Demo-Konten haben das Passwort **<code>{{ data.password }}</code>**. Die Adressen sind synthetisch (`<rolle> ( a ) {{ data.domain }}`) und keine echten Postfächer. Sie werden nur auf Development und Staging mit `app:create-role-users` bzw. `app:dev-demo:reset` angelegt.
+:::::::
 
-<table>
-  <thead>
-    <tr><th>Login</th><th>Rolle</th><th>Gruppe</th><th>2FA</th></tr>
-  </thead>
-  <tbody>
-    <tr v-for="a in data.accounts" :key="a.key">
-      <td><code>{{ displayEmail(a.email) }}</code></td>
-      <td>{{ a.label }} (<code>{{ a.role }}</code>)</td>
-      <td>{{ groups[a.group] }}</td>
-      <td>{{ a.totp ? 'TOTP' : '–' }}</td>
-    </tr>
-  </tbody>
-</table>
+<DemoKonten lang="de" />
+
+::::::: v-pre
 
 Rollen: `sa` Superadmin, `org` Organisationschef, `sub` Suborgchef, `mw` Materialchef, `cmw` Co-Materialchef, `dc` Departmentchef, `l1`–`l3` Leader, `u` User, `komm` Kommunikation, `spon` Sponsoring, `hv` Helferverantwortlicher, `subhv` Co-Verantwortlicher Helferpool, `b` GA-Benutzer, `archiveviewer` Archiv-Leser (nur lesen), `lw`/`clw` Logistikwart, `bl` Bereichsleitung.
 
@@ -55,31 +41,34 @@ In der Datenbank tragen die Mitgliedschaften qualifizierte Rollen: im normalen D
 
 **Globale Rollen und Kontexte:** `sa`, `org` und `sub` sind globale Rollen, keine Department-Rollen: Sie erhalten nie automatisch eine Materialchef-Rolle. Im Benutzermenü stehen sie unter «Verwaltung» (Superadmin: globale Administration; Orgchef/Suborgchef: je eine Organisation oder ein Department, das ihnen ausdrücklich zugewiesen wurde, samt Unterstruktur). Ohne Zuweisung haben Orgchef und Suborgchef keine Verwaltungsrechte. Darunter stehen die normalen Mitgliedschaften mit ihrer tatsächlichen Rolle (z. B. `superadmin`: `u` in der Materialverwaltung, `lw` im Grossanlass Event). In den Demo-Daten verwaltet `orgchef` den *Demo Kantonalverband* und die Organisation *Grossanlass Camp*, `suborgchef` die *Demo Abteilung Süd* und die Organisation *Grossanlass Event*.
 
-
 **Primäres Department:** Jedes Konto hat höchstens ein primäres Department (Stern im Benutzermenü). Der Superadmin hat keines und startet im globalen Kontext. Ändern oder entfernen: Einstellungen → Mein Department → «Als Primär setzen» bzw. «Primärstatus entfernen». Ersetzt die Änderung ein bestehendes Primär, fragt eMatChef mit dem bisherigen und dem neuen Department nach. Mitgliedschaften und Verwaltungskontexte bleiben unverändert; ein normaler Kontextwechsel im Benutzermenü braucht keine Bestätigung.
 
 ## Grossanlass: Ersteinrichtung testen
 
 Das Demo-Szenario `grossanlass-setup` legt den **noch nicht freigegebenen** Grossanlass «Demo Grossanlass Einrichtung» an (ohne Ressorts, ohne Material- oder Prozessdaten). Er verwendet die vorhandenen Konten `ga-*` aus der Tabelle oben; Event und Camp sind unverändert freigegeben und tragen ihren GA-Typ (Event bzw. Camp). Anlegen: `docker compose exec backend php bin/console app:demo:sync --scenario=grossanlass-setup` (siehe [Demo-Seed](/de/entwicklung/demo-seed)).
 
-| Konto | Rolle | Erwartung vor der Freigabe |
-|---|---|---|
-| `ga-mw` | Materialchef | richtet ein **und gibt frei** |
-| `ga-ok` | OK-Leitung (Departmentchef) | richtet ein **und gibt frei** |
-| `ga-cmw` | Co-Materialchef | richtet ein, sieht **keinen** Freigabe-Knopf |
+
+| Konto                              | Rolle                                 | Erwartung vor der Freigabe                                       |
+| ---------------------------------- | ------------------------------------- | ---------------------------------------------------------------- |
+| `ga-mw`                            | Materialchef                          | richtet ein **und gibt frei**                                    |
+| `ga-ok`                            | OK-Leitung (Departmentchef)           | richtet ein **und gibt frei**                                    |
+| `ga-cmw`                           | Co-Materialchef                       | richtet ein, sieht **keinen** Freigabe-Knopf                     |
 | `ga-bereich`, `ga-lw`, `ga-helfer` | Bereichsleitung, Logistikwart, Helfer | nur Dashboard mit Hinweis, kein Zugang zu Grossanlass-Funktionen |
+
 
 **Rollen- und Szenario-Matrix:** Dieselben `ga-*`-Konten sind in allen drei Grossanlässen Mitglied, jeweils mit ihrer Rolle (keine Konto-Neuanlage). Das Department wählst du im Benutzermenü; welches beim Login zuerst erscheint, hängt vom zuletzt benutzten Department ab (der Primär-Stern liegt bei den Konten auf dem umbenannten Altbestand «old-Demo Grossanlass»).
 
-| Konto | Rolle | Event (freigegeben, Typ Event) | Camp (freigegeben, Typ Camp) | Einrichtung (nicht freigegeben) |
-|---|---|---|---|---|
-| `ga-mw` | Materialchef | volle Verwaltung | volle Verwaltung | einrichten und **freigeben** |
-| `ga-cmw` | Co-Materialchef | Verwaltung | Verwaltung | einrichten, **nicht** freigeben |
-| `ga-ok` | OK-Leitung | Übersicht, Freigaben | Übersicht, Freigaben | einrichten und **freigeben** |
-| `ga-bereich` | Bereichsleitung | eigenes Ressort | Ressort «Lagergruppen» (Leitung) | **gesperrt** |
-| `ga-komm`, `ga-spon` | Kommunikation, Sponsoring | Postfach-Funktionen | Postfach-Funktionen | **gesperrt** |
-| `ga-lw`, `ga-clw` | Logistikwart, Co-Logistikwart | Logistik | Logistik | **gesperrt** |
-| `ga-helfer` | Helfer | eigene Einsätze | Gruppe A (Mitglied) | **gesperrt** |
+
+| Konto                | Rolle                         | Event (freigegeben, Typ Event) | Camp (freigegeben, Typ Camp)     | Einrichtung (nicht freigegeben) |
+| -------------------- | ----------------------------- | ------------------------------ | -------------------------------- | ------------------------------- |
+| `ga-mw`              | Materialchef                  | volle Verwaltung               | volle Verwaltung                 | einrichten und **freigeben**    |
+| `ga-cmw`             | Co-Materialchef               | Verwaltung                     | Verwaltung                       | einrichten, **nicht** freigeben |
+| `ga-ok`              | OK-Leitung                    | Übersicht, Freigaben           | Übersicht, Freigaben             | einrichten und **freigeben**    |
+| `ga-bereich`         | Bereichsleitung               | eigenes Ressort                | Ressort «Lagergruppen» (Leitung) | **gesperrt**                    |
+| `ga-komm`, `ga-spon` | Kommunikation, Sponsoring     | Postfach-Funktionen            | Postfach-Funktionen              | **gesperrt**                    |
+| `ga-lw`, `ga-clw`    | Logistikwart, Co-Logistikwart | Logistik                       | Logistik                         | **gesperrt**                    |
+| `ga-helfer`          | Helfer                        | eigene Einsätze                | Gruppe A (Mitglied)              | **gesperrt**                    |
+
 
 Im Camp gibt es zusätzlich die eigenen Konten `camp-*` (Materialchef, Logistikwart, Bereichsleitung, Helfer). Die Rechte der einzelnen Rollen folgen unverändert der bestehenden Grossanlass-Rollenmatrix; neu ist nur die Mitgliedschaft in allen drei Anlässen.
 
@@ -98,12 +87,14 @@ Im Camp gibt es zusätzlich die eigenen Konten `camp-*` (Materialchef, Logistikw
 
 Es gibt vier feste Szenarien, alle in der gemeinsamen Organisation «Demo Organisation». Alle Zeiten sind feste Daten im Jahr 2027 (lokale Wandzeit), nie aus dem heutigen Datum berechnet.
 
-| Szenario | Department | Uhr beginnt | Anlasszeitraum |
-|---|---|---|---|
-| Materialverwaltung | normales Department | 1.3.2027 09:00 | – (44 Beispiel-Aktivitäten, siehe unten) |
-| `grossanlass-event` | Demo Grossanlass Event | 4.4.2027 16:00 | 19.5.2027 13:00 bis 23.6.2027 12:00 (Aufbau bis 4.6., Durchführung bis 6.6., Abbau bis 23.6.) |
-| `grossanlass-camp` | Demo Grossanlass Camp | 12.5.2027 09:00 | 12.7.2027 08:00 bis 2.8.2027 17:00 (Aufbau bis 17.7., Lagerbetrieb bis 31.7., Abbau bis 2.8.) |
-| `grossanlass-setup` | Demo Grossanlass Einrichtung | Anlassbeginn minus 5 Tage, 09:00 | relativ zum Seed-Tag (noch nicht freigegeben) |
+
+| Szenario            | Department                   | Uhr beginnt                      | Anlasszeitraum                                                                                |
+| ------------------- | ---------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| Materialverwaltung  | normales Department          | 1.3.2027 09:00                   | – (44 Beispiel-Aktivitäten, siehe unten)                                                      |
+| `grossanlass-event` | Demo Grossanlass Event       | 4.4.2027 16:00                   | 19.5.2027 13:00 bis 23.6.2027 12:00 (Aufbau bis 4.6., Durchführung bis 6.6., Abbau bis 23.6.) |
+| `grossanlass-camp`  | Demo Grossanlass Camp        | 12.5.2027 09:00                  | 12.7.2027 08:00 bis 2.8.2027 17:00 (Aufbau bis 17.7., Lagerbetrieb bis 31.7., Abbau bis 2.8.) |
+| `grossanlass-setup` | Demo Grossanlass Einrichtung | Anlassbeginn minus 5 Tage, 09:00 | relativ zum Seed-Tag (noch nicht freigegeben)                                                 |
+
 
 **Fachzeit im Kopfbereich:** In den Demo-Departments steht neben dem Benutzermenü die Fachzeit (DEMO). Die Uhr läuft ab der eingestellten Zeit weiter. Mit der **Schnellwahl** (5 und 2 Monate vorher, Aufbau, während des Anlasses, Abbau, 2 Monate danach), Datum und Uhrzeit oder ±1 Stunde/±1 Tag springst du an einen Zeitpunkt. Du siehst dann nur, was bis dahin geschehen ist: Der Seed ist eine **Zeitleiste** von Schritten, die über die echten Dienste laufen.
 
@@ -119,13 +110,15 @@ Es gibt vier feste Szenarien, alle in der gemeinsamen Organisation «Demo Organi
 
 Aufruf im Backend-Container (`docker compose exec backend php bin/console …`), `--scenario=<Schlüssel>` oder `--all`:
 
-| Befehl | Wirkung |
-|---|---|
-| `app:demo:sync` | legt fehlende Demo-Daten additiv an, überschreibt weder Zustände noch die Uhr |
-| `app:demo:verify` | prüft nur lesend, ob der Seed zum Stand der Uhr passt |
-| `app:demo:status` | zeigt Stand und Uhr der Szenarien |
-| `app:demo:reset` | setzt ein Szenario zurück (nur lokal bzw. mit Freigabe; Details siehe [Demo-Seed](./demo-seed)) |
+
+| Befehl             | Wirkung                                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `app:demo:sync`    | legt fehlende Demo-Daten additiv an, überschreibt weder Zustände noch die Uhr                               |
+| `app:demo:verify`  | prüft nur lesend, ob der Seed zum Stand der Uhr passt                                                       |
+| `app:demo:status`  | zeigt Stand und Uhr der Szenarien                                                                           |
+| `app:demo:reset`   | setzt ein Szenario zurück (nur lokal bzw. mit Freigabe; Details siehe [Demo-Seed](./demo-seed))             |
 | `app:demo:advance` | spielt erreichte Zeitleisten-Schritte ab, wenn die Uhr von selbst weiterläuft (Cron, nur Develop und lokal) |
+
 
 Nach einem Neuaufbau der Datenbank: Migrationen ausführen, `app:demo:sync --all`, `app:demo:verify --all` und `app:integrity:check`.
 
@@ -139,15 +132,17 @@ Playwright-Läufe, die angemeldet sein müssen, laufen mit den Demo-Konten der S
 4. **Konten ohne MFA:** `ga-mw` (Grossanlass, Verwaltung), `matwart` (normales Department), `camp-mw`; Passwort siehe oben. Die globalen Admin-Konten verlangen TOTP.
 5. **Umgebungsvariablen der Specs:**
 
-| Variable | Wert |
-|---|---|
-| `E2E_BASE_URL` | `http://app.ematchef.test:5199` |
-| `E2E_DISPLAY_URL` | `http://display.ematchef.test:5199` (Anzeige-Host für Kopplung und Kiosk-Ansicht; `ga-build-demo` und `display-layout` brauchen ihn) |
-| `E2E_HOST_RESOLVER` | `MAP *.ematchef.test 127.0.0.1, MAP ematchef.test 127.0.0.1` |
-| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD` | `ga-mw@demo.ematchef.ch` und das Demo-Passwort |
-| `E2E_GA_DEPT`, `E2E_DEPARTMENT_ID` | ID des Departments «Demo Grossanlass Event» in der isolierten Datenbank |
-| `E2E_NORMAL_DEPT`, `E2E_FOREIGN_DEPT` | ID von «Demo Materialverwaltung» bzw. eines Departments ohne Mitgliedschaft des Kontos |
-| `E2E_DISPLAY_STUDIO`, `E2E_DISPLAY_LAYOUT`, `E2E_GA_DEMO`, `E2E_GA_BUILD` | je `1` schaltet die Specs `display-studio`, `display-layout`, `ga-event-demo`, `ga-build-demo` frei |
+
+| Variable                                                                  | Wert                                                                                                                                 |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `E2E_BASE_URL`                                                            | `http://app.ematchef.test:5199`                                                                                                      |
+| `E2E_DISPLAY_URL`                                                         | `http://display.ematchef.test:5199` (Anzeige-Host für Kopplung und Kiosk-Ansicht; `ga-build-demo` und `display-layout` brauchen ihn) |
+| `E2E_HOST_RESOLVER`                                                       | `MAP *.ematchef.test 127.0.0.1, MAP ematchef.test 127.0.0.1`                                                                         |
+| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`                                     | `ga-mw@demo.ematchef.ch` und das Demo-Passwort                                                                                       |
+| `E2E_GA_DEPT`, `E2E_DEPARTMENT_ID`                                        | ID des Departments «Demo Grossanlass Event» in der isolierten Datenbank                                                              |
+| `E2E_NORMAL_DEPT`, `E2E_FOREIGN_DEPT`                                     | ID von «Demo Materialverwaltung» bzw. eines Departments ohne Mitgliedschaft des Kontos                                               |
+| `E2E_DISPLAY_STUDIO`, `E2E_DISPLAY_LAYOUT`, `E2E_GA_DEMO`, `E2E_GA_BUILD` | je `1` schaltet die Specs `display-studio`, `display-layout`, `ga-event-demo`, `ga-build-demo` frei                                  |
+
 
 6. **Fachzeit:** Zeitabhängige Specs springen über die Schnellwahl der Uhr. Ein Sprung hinter bereits gespielte Schritte fragt in der Oberfläche nach («Zurücksetzen und springen»); die Specs bestätigen diese Rückfrage. Vor dem 1. Februar 2027 gibt es im Event noch keine Aufgaben.
 
@@ -157,15 +152,11 @@ Stand (2026-10-30): Die vier Specs laufen mit diesem Aufbau durch. Weitere angem
 
 Für die globalen Adminrollen ist TOTP verpflichtend. Die Demo-Konten haben feste **Test-Secrets**, damit nach jedem Neuaufbau dieselben QR-Codes funktionieren. Scanne den QR-Code mit einer Authenticator-App (Google Authenticator, Microsoft Authenticator, 2FAS, Bitwarden …) oder gib den Setup-Key manuell ein (zeitbasiert, 6 Stellen, 30 Sekunden). Normale Konten erhalten bei der Einrichtung in der App ein zufälliges Secret.
 
-<div v-for="a in withTotp" :key="a.key" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0;padding:12px 16px;border:2px dashed var(--vp-c-danger-1);border-radius:8px">
-  <img :src="a.totp.qr" width="192" height="192" :alt="'QR ' + displayEmail(a.email)" />
-  <div>
-    <p style="margin:0 0 4px"><strong style="color:var(--vp-c-danger-1)">TESTDATEN</strong></p>
-    <p style="margin:0">Login: <code>{{ displayEmail(a.email) }}</code></p>
-    <p style="margin:0">Rolle: {{ a.label }} (<code>{{ a.role }}</code>)</p>
-    <p style="margin:0">Setup-Key: <code>{{ a.totp.secretGrouped }}</code></p>
-  </div>
-</div>
+:::::::
+
+<DemoTotp lang="de" />
+
+::::::: v-pre
 
 ## Test-E-Mails
 
@@ -178,3 +169,8 @@ Production verwendet unverändert den bestehenden Amazon-SES-Versand.
 ## Weiterführend
 
 Die technische Projektdokumentation (Architektur, Domänenmodell, Entwicklung, Deploy) liegt im Repository und wird dort gepflegt: [docs/ auf GitHub](https://github.com/eMatChef/eMatChef1/tree/develop/docs). Lokale Einrichtung: [README](https://github.com/eMatChef/eMatChef1#readme).
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-testumgebung) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

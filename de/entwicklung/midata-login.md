@@ -1,6 +1,6 @@
 ---
-title: MiData-Login
-description: MiData-Login (OpenID Connect) für eMatChef einrichten, testen und auf Production übernehmen.
+title: "MiData-Login"
+description: "MiData-Login (OpenID Connect) für eMatChef einrichten, testen und auf Production übernehmen."
 head:
   - - meta
     - name: robots
@@ -9,19 +9,22 @@ head:
 
 # MiData-Login
 
+::::::: v-pre
 eMatChef meldet Pfadi-Mitglieder über **MiData** (hitobito der PBS) per OpenID Connect an. Der Code ist in allen Umgebungen gleich, nur die Konfiguration unterscheidet sich.
 
-| Umgebung | MiData-Instanz (Issuer) | Redirect-URI in der MiData-Applikation |
-|---|---|---|
-| Lokal | `https://pbs.puzzle.ch` (Testinstanz) | `https://app.ematchef.test/api/auth/midata/callback` |
-| Development | `https://pbs.puzzle.ch` (Testinstanz) | `https://dev.ematchef.ch/api/auth/midata/callback` |
-| Staging | `https://pbs.puzzle.ch` (Testinstanz) | `https://staging.ematchef.ch/api/auth/midata/callback` |
-| Production | `https://db.scout.ch` | `https://app.ematchef.ch/api/auth/midata/callback` |
+
+| Umgebung    | MiData-Instanz (Issuer)               | Redirect-URI in der MiData-Applikation                 |
+| ----------- | ------------------------------------- | ------------------------------------------------------ |
+| Lokal       | `https://pbs.puzzle.ch` (Testinstanz) | `https://app.ematchef.test/api/auth/midata/callback`   |
+| Development | `https://pbs.puzzle.ch` (Testinstanz) | `https://dev.ematchef.ch/api/auth/midata/callback`     |
+| Staging     | `https://pbs.puzzle.ch` (Testinstanz) | `https://staging.ematchef.ch/api/auth/midata/callback` |
+| Production  | `https://db.scout.ch`                 | `https://app.ematchef.ch/api/auth/midata/callback`     |
+
 
 ## OAuth-Applikation in MiData
 
 - **Testinstanz:** Unter [pbs.puzzle.ch/de/oauth/applications](https://pbs.puzzle.ch/de/oauth/applications) mit dem Admin-Testkonto aus der [MiData-FAQ](https://docu.scout.ch/de/faq) selbst anlegen.
-- **Production:** Die Applikation legt ein PBS-Power-User auf db.scout.ch an (Anfrage an midata@pbs.ch).
+- **Production:** Die Applikation legt ein PBS-Power-User auf db.scout.ch an (Anfrage an [midata@pbs.ch](mailto:midata@pbs.ch)).
 - **Scopes:** `openid`, `email`, `name`, `with_roles`, `groups`, `people`. eMatChef fragt `openid email with_roles groups people` an; fehlt einer davon, schlägt der Login fehl.
 - **Redirect-URI:** exakt wie in der Tabelle oben, mit `https`.
 
@@ -41,7 +44,7 @@ Der MiData-Knopf auf der Login-Seite ist nur aktiv, wenn MiData konfiguriert und
 
 ## Google-Login
 
-Im selben Bereich (Superadmin → Integrationen → **Google-Login**) lassen sich Client-ID, Secret und Redirect-URI des Google-OAuth-Clients pflegen, ebenfalls mit 2FA bei jeder Änderung. Der Client wird in der Google Cloud Console angelegt (APIs & Dienste → Anmeldedaten → OAuth-Client-ID, Typ Webanwendung). Autorisierte Weiterleitungs-URI: `https://<app-domain>/api/auth/google/callback`.
+Im selben Bereich (Superadmin → Integrationen → **Google-Login**) lassen sich Client-ID, Secret und Redirect-URI des Google-OAuth-Clients pflegen, ebenfalls mit 2FA bei jeder Änderung. Der Client wird in der Google Cloud Console angelegt (APIs &amp; Dienste → Anmeldedaten → OAuth-Client-ID, Typ Webanwendung). Autorisierte Weiterleitungs-URI: `https://<app-domain>/api/auth/google/callback`.
 
 Dieselbe Client-ID nutzt auch die Gmail-Anbindung der Grossanlässe; der Ein/Aus-Schalter betrifft nur den Login. Ohne gespeicherte Werte gelten `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` und `GOOGLE_OAUTH_REDIRECT_URI`. «Verbindung testen» prüft, ob Google Client-ID und Secret kennt.
 
@@ -50,3 +53,8 @@ Dieselbe Client-ID nutzt auch die Gmail-Anbindung der Grossanlässe; der Ein/Aus
 - Fehlgeschlagene Logins stehen mit Grund im Backend-Log (`MiData OAuth callback rejected`), ohne Tokens oder Secrets. Typische Gründe: `invalid_client` (Client-ID oder Secret falsch), `invalid_grant` (Redirect-URI stimmt nicht), fehlende Scopes.
 - Lokal muss eMatChef über **https** laufen (`docker-compose.override.https.example.yml`), weil MiData nur https-Redirects akzeptiert.
 - Hat ein eMatChef-Konto die 2FA aktiv, fragt eMatChef nach dem MiData-Login zusätzlich den eMatChef-Code ab.
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-midataLogin) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

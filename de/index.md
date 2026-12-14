@@ -1,10 +1,11 @@
 ---
-title: eMatChef Hilfe
-description: Öffentliche Hilfe zur Materialverwaltung eMatChef.
+title: "eMatChef Hilfe"
+description: "Öffentliche Hilfe zur Materialverwaltung eMatChef."
 ---
 
 # eMatChef Hilfe
 
+::::::: v-pre
 eMatChef ist die gemeinsame Stelle für **Material, Lager, Ausleihen und Aktivitäten** — für Vereine, Abteilungen und Vermietungen. Alles läuft im Browser.
 
 Diese Website ist die **öffentliche Produkthilfe**. Sie enthält keine Organisations- oder Benutzerdaten.
@@ -13,10 +14,12 @@ eMatChef ist **freie Software** und ein gemeinschaftliches Projekt. Für gemeinn
 
 ## Hilfe und Touren
 
-| | Wo | Wofür |
-|---|---|---|
-| **Hilfe** | diese Seiten | nachlesen, teilen, Assistenten mit Screenshot |
-| **Touren** | in der App unter Hilfe → Touren | Schritt für Schritt in der echten Oberfläche |
+
+|            | Wo                              | Wofür                                         |
+| ---------- | ------------------------------- | --------------------------------------------- |
+| **Hilfe**  | diese Seiten                    | nachlesen, teilen, Assistenten mit Screenshot |
+| **Touren** | in der App unter Hilfe → Touren | Schritt für Schritt in der echten Oberfläche  |
+
 
 In der App führt der Button **Hilfe** später auf die passende Seite hier. Die geführten Touren bleiben intern.
 
@@ -30,3 +33,8 @@ In der App führt der Button **Hilfe** später auf die passende Seite hier. Die 
 
 - [App öffnen](https://app.ematchef.ch)
 - [Website](https://ematchef.ch)
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/start-index) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)

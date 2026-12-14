@@ -9,6 +9,7 @@ head:
 
 # Grossanlass: Ersteinrichtung
 
+::::::: v-pre
 Ein neu angelegter Grossanlass ist **nicht freigegeben**. Zuerst richten MW, Co-MW und OK-Leitung ihn ein, dann gibt MW oder OK-Leitung ihn frei. Erst danach steht er allen Rollen offen. Bestehende Grossanlässe sind bei der Einführung als freigegeben übernommen worden und werden nicht gesperrt.
 
 ::: danger TESTUMGEBUNG
@@ -27,11 +28,13 @@ Der **GA-Typ** (Lager oder Event), die **teilnehmenden Departments** und die **M
 
 ## Wer darf was
 
-| Rolle | Einrichten | Freigeben | Vor der Freigabe |
-|---|---|---|---|
-| MW, OK-Leitung | ja | ja | Dashboard, Stammdaten, Ressorts, Mitglieder |
-| Co-MW | ja | nein | wie MW, ohne Freigabe |
-| Bereichsleitung, Logistik, Kommunikation, Sponsoring, Helfer | nein | nein | kein Zugang zu Grossanlass-Funktionen |
+
+| Rolle                                                        | Einrichten | Freigeben | Vor der Freigabe                            |
+| ------------------------------------------------------------ | ---------- | --------- | ------------------------------------------- |
+| MW, OK-Leitung                                               | ja         | ja        | Dashboard, Stammdaten, Ressorts, Mitglieder |
+| Co-MW                                                        | ja         | nein      | wie MW, ohne Freigabe                       |
+| Bereichsleitung, Logistik, Kommunikation, Sponsoring, Helfer | nein       | nein      | kein Zugang zu Grossanlass-Funktionen       |
+
 
 Administratoren, die das Department verwalten dürfen, können ebenfalls einrichten und freigeben. Quelle im Code: `GrossanlassSetupService` und `GrossanlassAccessRoles`.
 
@@ -46,3 +49,8 @@ Beim ersten Öffnen eines nicht freigegebenen Grossanlasses startet für MW, Co-
 ## Weiterführend
 
 Testablauf mit Demo-Konten: [Testumgebung](/de/entwicklung/testumgebung). Szenario `grossanlass-setup`: [Demo-Seed](/de/entwicklung/demo-seed).
+:::::::
+
+---
+
+[Diese Seite bearbeiten](https://app.ematchef.ch/hilfe-bearbeiten/seiten/dev-grossanlassEinrichtung) (Anmeldung mit dem eMatChef-Konto und dem Recht «Hilfe bearbeiten»)
