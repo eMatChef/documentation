@@ -9,6 +9,8 @@ eMatChef ist die gemeinsame Stelle für **Material, Lager, Ausleihen und Aktivit
 
 Diese Website ist die **öffentliche Produkthilfe**. Sie enthält keine Organisations- oder Benutzerdaten.
 
+eMatChef ist **freie Software** und ein gemeinschaftliches Projekt. Für gemeinnützige Vereine ist die gemeinsame Plattform grundsätzlich kostenlos. Wie Betrieb und Kosten geregelt sind: [Betrieb und Kosten](/de/projekt/betrieb-und-kosten).
+
 ## Hilfe und Touren
 
 | | Wo | Wofür |

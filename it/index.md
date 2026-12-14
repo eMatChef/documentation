@@ -9,6 +9,8 @@ eMatChef è il posto condiviso per **materiale, magazzino, prestiti e attività*
 
 Questo sito è la **guida prodotto pubblica**. Non contiene dati di organizzazione o utenti.
 
+eMatChef è **software libero** e un progetto della community. Per le associazioni senza scopo di lucro la piattaforma comune è di regola gratuita. Gestione e costi: [Gestione e costi](/it/progetto/gestione-e-costi).
+
 ## Guida e tour
 
 | | Dove | A che serve |

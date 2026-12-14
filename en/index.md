@@ -9,6 +9,8 @@ eMatChef is the shared place for **inventory, storage, loans and activities** â€
 
 This site is the **public product help**. It does not contain organisation or user data.
 
+eMatChef is **free software** and a community project. For non-profit associations the shared platform is free of charge as a rule. How operation and costs work: [Operation and costs](/en/project/operation-and-costs).
+
 ## Help and tours
 
 | | Where | What for |

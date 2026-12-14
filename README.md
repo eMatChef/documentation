@@ -15,7 +15,7 @@ Technische Details gehören nicht hierher, sondern ins Hauptrepo. Hier wird nur 
 ## Struktur
 
 ```text
-de/ en/ fr/ it/     Sprachen. Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein (Grossanlass und Department vorerst nur Deutsch).
+de/ en/ fr/ it/     Sprachen (u. a. hilfe/, entwicklung/, projekt/). Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein (Grossanlass und Department vorerst nur Deutsch).
 .vitepress/         Konfiguration (Navigation/Sidebar je Sprache) und Daten-Loader
 public/             robots.txt, llms.txt, index.html
 scripts/            Demo-Daten-Import, Integritätsprüfung
@@ -72,3 +72,24 @@ Betrieb: Hetzner-Droplet `ematchef-api-prod`, Webroot `/var/www/ematchef-docs-pr
 ## Crawler
 
 `public/robots.txt`: Suche und AI-Input erlaubt, Training nicht. `llms.txt` listet die öffentlichen Hilfeseiten.
+
+## Mitmachen
+
+Korrekturen, Ergänzungen und neue Anleitungen sind willkommen, als Issue oder Pull Request. Für Beiträge gelten dieselben
+Regeln wie im Hauptrepo ([CONTRIBUTING](https://github.com/eMatChef/eMatChef1/blob/develop/CONTRIBUTING.md)), inklusive
+DCO (`git commit -s`).
+
+## Lizenz
+
+Copyright © Matthias Ruffieux und die eMatChef-Mitwirkenden.
+
+- **Texte und Bilder** (`de/`, `en/`, `fr/`, `it/`, `images/`, `public/`): [CC BY-SA 4.0](LICENSE).
+  Du darfst sie teilen und bearbeiten, auch kommerziell, mit Namensnennung «eMatChef-Dokumentation, docs.ematchef.ch»
+  und unter derselben Lizenz.
+- **Code** (`.vitepress/`, `scripts/`): [AGPL-3.0-or-later](LICENSE-CODE), wie die App.
+- **Name und Logo «eMatChef»** sowie Marken Dritter in Screenshots sind von beiden Lizenzen ausgenommen,
+  siehe [TRADEMARK.md](https://github.com/eMatChef/eMatChef1/blob/develop/TRADEMARK.md).
+
+Die Dokumentation ist bewusst offen: kein Kopierschutz, keine Verschleierung. `robots.txt` erlaubt Suche und
+KI-Abfragen, widerspricht aber dem Training von KI-Modellen (siehe [Crawler](#crawler)).
+Sicherheitskritische Angaben (Secrets, Zugangsdaten, Server-Interna) gehören nie in dieses Repository.

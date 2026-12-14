@@ -9,6 +9,8 @@ eMatChef est le lieu commun pour le **matériel, le stockage, les prêts et les 
 
 Ce site est l’**aide produit publique**. Il ne contient pas de données d’organisation ou d’utilisateur.
 
+eMatChef est un **logiciel libre** et un projet communautaire. Pour les associations à but non lucratif, la plateforme commune est en principe gratuite. Exploitation et coûts : [Exploitation et coûts](/fr/projet/exploitation-et-couts).
+
 ## Aide et visites guidées
 
 | | Où | Pour quoi |
