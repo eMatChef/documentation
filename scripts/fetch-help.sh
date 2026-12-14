@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
-# Erzeugt die Seitenhilfe (de/hilfe/department|grossanlass) beim Build frisch aus den App-Texten des Hauptrepos.
-# Quelle: eMatChef/eMatChef1, Branch HELP_SOURCE_REF (Standard develop); dort bearbeitete Hilfetexte erscheinen so ohne Commit hier.
+# Erzeugt alle Seiten (de/en/fr/it, Sidebar) beim Build frisch aus den Hilfetexten des Hauptrepos.
+# Quelle: eMatChef/eMatChef1, Branch HELP_SOURCE_REF (Standard develop); in der App bearbeitete Texte erscheinen so ohne Commit hier.
+# Lokal: HELP_SOURCE_DIR=<Pfad zum Hauptrepo> nimmt den Arbeitsstand dieses Ordners statt GitHub.
 set -euo pipefail
+if [ -n "${HELP_SOURCE_DIR:-}" ]; then
+  node "$HELP_SOURCE_DIR/scripts/gen-help-docs.mjs" "$(pwd)"
+  exit 0
+fi
 ref="${HELP_SOURCE_REF:-develop}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT

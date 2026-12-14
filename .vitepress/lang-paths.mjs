@@ -1,26 +1,25 @@
-// Gleichwertige Seiten je Sprache (Pfad ohne Sprachpräfix und ohne .md).
-// Die Slugs sind pro Sprache lokalisiert; der Sprachumschalter nutzt diese Zuordnung statt nur das Präfix zu tauschen.
-// Neue Seite mit lokalisierten Slugs: hier eine Zeile ergänzen (scripts/check-build.mjs prüft Vollständigkeit).
+// Alle Sprachen nutzen dieselben (deutschen) Seiten-Slugs; nur die Ordnernamen sind lokalisiert.
+// Muss zu FOLDERS in eMatChef1/scripts/gen-help-docs.mjs passen (scripts/check-build.mjs prüft die Ordner).
 export const LANGS = ['de', 'en', 'fr', 'it']
 
-export const PAGE_GROUPS = [
-  { de: 'hilfe/tours-und-hilfe', en: 'help/tours-and-help', fr: 'aide/visites-et-aide', it: 'aiuto/tour-e-guida' },
-  { de: 'hilfe/aktivitaet-anlegen', en: 'help/create-activity', fr: 'aide/creer-une-activite', it: 'aiuto/crea-attivita' },
-  { de: 'hilfe/externe-ausleihe', en: 'help/external-loan', fr: 'aide/pret-externe', it: 'aiuto/prestito-esterno' },
-  { de: 'entwicklung/testumgebung', en: 'development/test-environment', fr: 'developpement/environnement-de-test', it: 'sviluppo/ambiente-di-test' },
-  { de: 'entwicklung/midata-login', en: 'development/midata-login', fr: 'developpement/connexion-midata', it: 'sviluppo/accesso-midata' },
-]
+export const FOLDERS = {
+  de: ['hilfe', 'entwicklung', 'projekt'],
+  en: ['help', 'development', 'project'],
+  fr: ['aide', 'developpement', 'projet'],
+  it: ['aiuto', 'sviluppo', 'progetto'],
+}
 
 /**
  * Ziel-URL der aktuellen Seite in einer anderen Sprache.
  * @param {string} from  aktuelle Sprache
  * @param {string} to    Zielsprache
  * @param {string} relativePath page.relativePath, z. B. "de/entwicklung/testumgebung.md"
- * Ohne Zuordnung: Startseite der Zielsprache (nie eine nicht existierende URL).
+ * Unbekannter Ordner: Startseite der Zielsprache (nie eine nicht existierende URL).
  */
 export function localizedLink(from, to, relativePath) {
   const path = relativePath.replace(/^[^/]+\//, '').replace(/\.md$/, '').replace(/(^|\/)index$/, '$1')
   if (path === '') return `/${to}/`
-  const group = PAGE_GROUPS.find((g) => g[from] === path)
-  return group ? `/${to}/${group[to]}` : `/${to}/`
+  const [folder, ...rest] = path.split('/')
+  const i = FOLDERS[from]?.indexOf(folder) ?? -1
+  return i < 0 ? `/${to}/` : `/${to}/${[FOLDERS[to][i], ...rest].join('/')}`
 }

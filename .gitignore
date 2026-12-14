@@ -3,3 +3,10 @@
 node_modules
 .demo-data
 dist
+# Von eMatChef1/scripts/gen-help-docs.mjs erzeugt (npm run help:fetch), nicht einchecken
+/de/
+/en/
+/fr/
+/it/
+.vitepress/docs-nav.json
+.vitepress/help-sidebar.json

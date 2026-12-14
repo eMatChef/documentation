@@ -15,19 +15,20 @@ Technische Details gehören nicht hierher, sondern ins Hauptrepo. Hier wird nur 
 ## Struktur
 
 ```text
-de/ en/ fr/ it/     Sprachen. Einstieg ist Deutsch (/ leitet nach /de/). Deutsch darf vollständiger sein (Grossanlass und Department vorerst nur Deutsch).
-.vitepress/         Konfiguration (Navigation/Sidebar je Sprache) und Daten-Loader
+de/ en/ fr/ it/     Erzeugt beim Build (npm run help:fetch), nicht eingecheckt. Einstieg ist Deutsch (/ leitet nach /de/).
+.vitepress/         Konfiguration, Theme (Demo-Bausteine) und Daten-Loader; docs-nav.json (Sidebar) wird mit erzeugt
 public/             robots.txt, llms.txt, index.html
-scripts/            Demo-Daten-Import, Integritätsprüfung
+scripts/            Hilfe- und Demo-Daten-Import, Integritätsprüfung
 demo-source.json    Quelle der Demo-Konten im Hauptrepo (Ref + Pfad)
-images/             (bei Bedarf) Screenshots, je Bereich: profile/, material/, activities/, grossanlass/, ...
 ```
 
-Seiten und Ordner entstehen mit den tatsächlich vorhandenen Funktionen, keine leeren Platzhalter. Neue Seite: Datei in
-allen vier Sprachordnern anlegen (Sprachen ohne Übersetzung nicht entfernen) und in `.vitepress/config.ts` in die Sidebar
-der jeweiligen Sprache eintragen (Links mit Sprachpräfix, z. B. `/de/hilfe/...`).
-Screenshots gehören nach `images/<bereich>/` in dieses Repository, nie manuell auf den Server.
-Weblate gilt nur für die App-UI, nicht für diese Seiten.
+**Alle Seiten kommen aus dem Hauptrepo:** `frontend/src/locales/help/<lang>.json` (Schlüssel `pages`, `groups`, `ui`) plus die
+Seitenhilfe der App. `scripts/fetch-help.sh` holt `develop` (oder `HELP_SOURCE_REF`) und ruft dort `scripts/gen-help-docs.mjs` auf.
+Bearbeitet wird in der App unter *Hilfe bearbeiten → Doku-Seiten* (Login wie in der App, Link «Bearbeiten» auf jeder Seite),
+übersetzt in Weblate (Komponente *Hilfe*). Fehlt eine Übersetzung, erscheint der deutsche Text mit Hinweis.
+Alle Sprachen haben dieselben (deutschen) Slugs, nur die Ordner sind lokalisiert (`.vitepress/lang-paths.mjs`).
+Dynamische Teile stehen im Text als eigene Zeile `[[demo-konten]]` bzw. `[[demo-totp]]` und werden zu den
+Komponenten in `.vitepress/theme/`.
 
 ## Lokal
 
@@ -35,6 +36,7 @@ Weblate gilt nur für die App-UI, nicht für diese Seiten.
 npm ci
 DEMO_ACCOUNTS_FILE=../eMatChef/backend/data/seeds/dev-demo/demo-accounts.json npm run dev   # lokale Seed-Datei
 npm run build && npm run check                                                               # wie CI (Quelle: Hauptrepo)
+HELP_SOURCE_DIR=../eMatChef npm run dev                                                      # Seiten aus lokalem Hauptrepo
 ```
 
 `npm run dev|build` rufen zuerst `npm run demo:fetch` auf. `DEMO_ACCOUNTS_FILE` ist nur lokal erlaubt, in CI bricht der Import damit ab.
@@ -72,3 +74,24 @@ Betrieb: Hetzner-Droplet `ematchef-api-prod`, Webroot `/var/www/ematchef-docs-pr
 ## Crawler
 
 `public/robots.txt`: Suche und AI-Input erlaubt, Training nicht. `llms.txt` listet die öffentlichen Hilfeseiten.
+
+## Mitmachen
+
+Korrekturen, Ergänzungen und neue Anleitungen sind willkommen, als Issue oder Pull Request. Für Beiträge gelten dieselben
+Regeln wie im Hauptrepo ([CONTRIBUTING](https://github.com/eMatChef/eMatChef1/blob/develop/CONTRIBUTING.md)), inklusive
+DCO (`git commit -s`).
+
+## Lizenz
+
+Copyright © Matthias Ruffieux und die eMatChef-Mitwirkenden.
+
+- **Texte und Bilder** (die Seiten aus `frontend/src/locales/help/` im Hauptrepo, `images/`, `public/`): [CC BY-SA 4.0](LICENSE).
+  Du darfst sie teilen und bearbeiten, auch kommerziell, mit Namensnennung «eMatChef-Dokumentation, docs.ematchef.ch»
+  und unter derselben Lizenz.
+- **Code** (`.vitepress/`, `scripts/`): [AGPL-3.0-or-later](LICENSE-CODE), wie die App.
+- **Name und Logo «eMatChef»** sowie Marken Dritter in Screenshots sind von beiden Lizenzen ausgenommen,
+  siehe [TRADEMARK.md](https://github.com/eMatChef/eMatChef1/blob/develop/TRADEMARK.md).
+
+Die Dokumentation ist bewusst offen: kein Kopierschutz, keine Verschleierung. `robots.txt` erlaubt Suche und
+KI-Abfragen, widerspricht aber dem Training von KI-Modellen (siehe [Crawler](#crawler)).
+Sicherheitskritische Angaben (Secrets, Zugangsdaten, Server-Interna) gehören nie in dieses Repository.
