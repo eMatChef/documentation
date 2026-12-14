@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "demo:fetch": "node scripts/fetch-demo-accounts.mjs",
-    "dev": "npm run demo:fetch && vitepress dev",
+    "dev": "npm run demo:fetch && npm run help:fetch && vitepress dev",
     "help:fetch": "bash scripts/fetch-help.sh",
     "build": "npm run demo:fetch && npm run help:fetch && vitepress build",
     "build:nofetch": "vitepress build",
