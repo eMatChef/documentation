@@ -8,15 +8,17 @@ Source of Truth der öffentlichen eMatChef-Dokumentation: Benutzeranleitung, Ent
 | Frage | Ort |
 |---|---|
 | Wie benutze, entwickle oder teste ich eMatChef? | dieses Repository → `docs.ematchef.ch` |
+| Wo läuft eMatChef, wie wird deployt? (Server, Umgebungen, Backups) | [`knowledge/infrastructure/`](knowledge/infrastructure/README.md), nur auf GitHub, nicht auf der Website |
 | Wie ist eMatChef intern gebaut? (Architektur, Domain-Modell, Security, Entwicklungsregeln) | Hauptrepo [`eMatChef/eMatChef1` → `docs/`](https://github.com/eMatChef/eMatChef1/tree/develop/docs) |
 
-Technische Details gehören nicht hierher, sondern ins Hauptrepo. Hier wird nur aus Benutzer- bzw. Entwicklersicht beschrieben.
+Technische Details der App gehören nicht hierher, sondern ins Hauptrepo. Die Website beschreibt nur aus Benutzer- bzw. Entwicklersicht.
 
 ## Struktur
 
 ```text
 de/ en/ fr/ it/     Erzeugt beim Build (npm run help:fetch), nicht eingecheckt. Einstieg ist Deutsch (/ leitet nach /de/).
 .vitepress/         Konfiguration, Theme (Demo-Bausteine) und Daten-Loader; docs-nav.json (Sidebar) wird mit erzeugt
+knowledge/          Infrastruktur-Doku für den Betrieb (vom Website-Build ausgeschlossen)
 public/             robots.txt, llms.txt, index.html
 scripts/            Hilfe- und Demo-Daten-Import, Integritätsprüfung
 demo-source.json    Quelle der Demo-Konten im Hauptrepo (Ref + Pfad)
@@ -94,4 +96,5 @@ Copyright © Matthias Ruffieux und die eMatChef-Mitwirkenden.
 
 Die Dokumentation ist bewusst offen: kein Kopierschutz, keine Verschleierung. `robots.txt` erlaubt Suche und
 KI-Abfragen, widerspricht aber dem Training von KI-Modellen (siehe [Crawler](#crawler)).
-Sicherheitskritische Angaben (Secrets, Zugangsdaten, Server-Interna) gehören nie in dieses Repository.
+Sicherheitskritische Angaben (Secrets, Zugangsdaten, IP-Adressen, Patchstände) gehören nie in dieses Repository,
+siehe [knowledge/infrastructure/security.md](knowledge/infrastructure/security.md).

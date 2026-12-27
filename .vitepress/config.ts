@@ -19,7 +19,8 @@ export default defineConfig({
     },
   },
   lastUpdated: true,
-  srcExclude: ['README.md'],
+  // knowledge/ ist interne Betriebsdoku auf GitHub, keine Seite der Website
+  srcExclude: ['README.md', 'knowledge/**'],
   sitemap: {
     hostname: 'https://docs.ematchef.ch',
     // Testumgebung enthält öffentliche Testdaten (Demo-Konten): nicht in der Sitemap, Seite selbst ist noindex.
